@@ -1,6 +1,6 @@
 # 🚌 BUSSIM — Singapore City Bus Simulator
 
-**A more detailed Singapore-inspired 3D city bus game, with left-side bus stops, HDB estates, covered linkways, tropical landscaping and neighbourhood roads.**
+**A low-poly 3D Singapore-inspired bus driving game with driver-seat first-person view, junction choices, HDB estates, covered linkways and neighbourhood roads.**
 
 <div align="center">
 
@@ -22,7 +22,9 @@
 - Singapore-inspired road layout, yellow kerb markings, dashed lane lines and pedestrian crossing.
 - Covered HDB linkways, paired streetlights and neighbourhood direction boards.
 - Three-lane traffic, local-style street furniture and a pedestrian bridge.
-- A detailed red-and-white city bus with destination display and passenger windows.
+- A detailed red-and-white city bus with destination display, passenger windows and a low-poly driver cockpit.
+- Switch between driver-seat first-person view and third-person chase view.
+- Choose left or right at marked junctions, with animated bus turns and route guidance.
 
 ## Gameplay
 
@@ -74,4 +76,4 @@ If the Play and Install links are not working yet:
 - `icon.svg` — app icon
 - `README.md` — project guide
 
-Built with HTML, CSS, JavaScript and Three.js. The game is an arcade-style 3D driving experience inspired by Singapore streets, not a geographically exact route or a full real-world driving simulator.
+Built with HTML, CSS, JavaScript and Three.js. BUSSIM uses stylised low-poly 3D graphics and arcade-style junction turns; it is not a geographically exact route or a full real-world driving simulator.

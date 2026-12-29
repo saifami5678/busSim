@@ -51,6 +51,7 @@ function cylinder(parent,r1,r2,h,m,x,y,z,segments=10){const o=new THREE.Mesh(new
 box(scene,250,.3,300,grass,0,-.35,-95);box(scene,13,.16,280,asphalt,0,-.12,-90);
 // kerbs, footpaths and Singapore-style yellow edge markings
 for(const side of [-1,1]){box(scene,1.1,.18,280,kerb,side*7.05,-.03,-90);box(scene,.09,.025,280,yellowLine,side*6.52,.02,-90);box(scene,5,.12,280,mat(0xc6c2b7),side*9.9,-.08,-90);}
+const props=[];
 for(let x of [-2,2])for(let z=26;z>-250;z-=12){const mark=box(scene,.13,.025,5.6,white,x,.015,z);props.push(mark)}
 // Repeating dashed shoulder and bus-lane markings scroll with the street.
 for(let z=18;z>-250;z-=18){const edge=box(scene,.1,.028,7,yellowLine,-5.9,.025,z);props.push(edge)}
@@ -63,7 +64,6 @@ roadSign(-8.2,-58,'');roadSign(-8.2,-188,'');
 box(scene,3.7,.025,70,mat(0x7c3b3b),3.95,.015,-150);
 for(let z=-35;z>-215;z-=38)box(scene,2.4,.028,5.5,mat(0x9a4c49),3.95,.035,z);
 // roadside utility poles and street lights
-const props=[];
 function makeLamp(x,z){const g=new THREE.Group();cylinder(g,.09,.11,4,dark,0,2,0);box(g,1.2,.09,.1,dark,x<0?-.48:.48,3.95,0);const lamp= new THREE.Mesh(new THREE.BoxGeometry(.35,.12,.3),mat(0xffe7a1));lamp.position.set(x<0?-.95:.95,3.88,0);g.add(lamp);g.position.set(x,0,z);scene.add(g);props.push(g)}
 for(let z=18;z>-235;z-=24){makeLamp(-7.9,z);makeLamp(7.9,z-12);}
 // Tropical trees and palms

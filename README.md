@@ -16,8 +16,11 @@
 
 ## 🇸🇬 Singapore-inspired environment
 
-- HDB-style residential blocks with open void-deck details and rows of windows.
-- Tropical trees, palms, neighbourhood shophouses and street lighting.
+- HDB-style residential blocks with open void-deck details, facade fins, rooftop equipment and rows of windows.
+- Distinctive low-poly mall, multi-storey car park, school, MRT-style station and clinic buildings.
+- An open-sided hawker centre with food-stall counters, awnings and seating.
+- Tropical trees, palms, neighbourhood shophouses, bicycle racks, letterboxes, bins and street lighting.
+- Bus-stop tactile pavement and extra roadside passenger-area details.
 - Left-side bus-stop shelters, passenger figures and stop signs.
 - Singapore-inspired road layout, yellow kerb markings, dashed lane lines and pedestrian crossing.
 - Covered HDB linkways, paired streetlights and neighbourhood direction boards.

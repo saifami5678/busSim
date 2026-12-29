@@ -40,9 +40,9 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{'use strict';
-const canvas=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5d2);scene.fog=new THREE.Fog(0x9bc5d2,65,205);
+const canvas=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0xa9cbd4);scene.fog=new THREE.Fog(0xa9cbd4,70,220);
 const camera=new THREE.PerspectiveCamera(59,innerWidth/innerHeight,.1,280);camera.position.set(0,7.2,14);
-const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
 scene.add(new THREE.HemisphereLight(0xeaf8ff,0x52604b,2.0));const sun=new THREE.DirectionalLight(0xffe7c1,2.2);sun.position.set(-18,28,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
 const mat=(c,r=.82)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const asphalt=mat(0x343b40),white=mat(0xf1eee1),yellowLine=mat(0xe4c44c),grass=mat(0x56865a),kerb=mat(0xb6b6a9),dark=mat(0x17232b),glass=mat(0x1b4356,.3),rubber=mat(0x101418),busRed=mat(0xb52235,.5),busWhite=mat(0xf2eee4,.55),busYellow=mat(0xf2c94c,.55),leaf=mat(0x27734d),trunk=mat(0x765238),window=mat(0x45616d,.45);
@@ -51,17 +51,26 @@ function cylinder(parent,r1,r2,h,m,x,y,z,segments=10){const o=new THREE.Mesh(new
 box(scene,250,.3,300,grass,0,-.35,-95);box(scene,13,.16,280,asphalt,0,-.12,-90);
 // kerbs, footpaths and Singapore-style yellow edge markings
 for(const side of [-1,1]){box(scene,1.1,.18,280,kerb,side*7.05,-.03,-90);box(scene,.09,.025,280,yellowLine,side*6.52,.02,-90);box(scene,5,.12,280,mat(0xc6c2b7),side*9.9,-.08,-90);}
-for(let x of [-2,2])for(let z=26;z>-250;z-=12)box(scene,.13,.025,5.6,white,x,.015,z);
+for(let x of [-2,2])for(let z=26;z>-250;z-=12){const mark=box(scene,.13,.025,5.6,white,x,.015,z);props.push(mark)}
+// Repeating dashed shoulder and bus-lane markings scroll with the street.
+for(let z=18;z>-250;z-=18){const edge=box(scene,.1,.028,7,yellowLine,-5.9,.025,z);props.push(edge)}
+// Pedestrian crossing at a neighbourhood junction.
+for(let i=0;i<7;i++){const stripe=box(scene,1.15,.035,3.8,white,-4.5+i*1.5,.035,-102);props.push(stripe)}
+// Small Singapore-style road direction boards.
+function roadSign(x,z,label){const g=new THREE.Group();cylinder(g,.07,.07,3.2,dark,0,1.6,0);box(g,1.8,.75,.12,mat(0x176a58),0,3.05,0);box(g,1.55,.5,.025,mat(0xf2f0df),0,3.05,.08);g.position.set(x,0,z);scene.add(g);props.push(g)}
+roadSign(-8.2,-58,'');roadSign(-8.2,-188,'');
 // red bus lane patch on the kerb-side lane, with BUS lettering implied by repeated blocks
 box(scene,3.7,.025,70,mat(0x7c3b3b),3.95,.015,-150);
 for(let z=-35;z>-215;z-=38)box(scene,2.4,.028,5.5,mat(0x9a4c49),3.95,.035,z);
 // roadside utility poles and street lights
 const props=[];
 function makeLamp(x,z){const g=new THREE.Group();cylinder(g,.09,.11,4,dark,0,2,0);box(g,1.2,.09,.1,dark,x<0?-.48:.48,3.95,0);const lamp= new THREE.Mesh(new THREE.BoxGeometry(.35,.12,.3),mat(0xffe7a1));lamp.position.set(x<0?-.95:.95,3.88,0);g.add(lamp);g.position.set(x,0,z);scene.add(g);props.push(g)}
-for(let z=18;z>-235;z-=24){makeLamp(-7.9,z);}
+for(let z=18;z>-235;z-=24){makeLamp(-7.9,z);makeLamp(7.9,z-12);}
 // Tropical trees and palms
 function makeTree(x,z,palm=false){const g=new THREE.Group();cylinder(g,.2,.28,2.2,trunk,0,1.1,0);if(palm){for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const f=box(g,.18,.12,2.2,leaf,Math.sin(a)*.9,2.25+Math.cos(a)*.35,Math.cos(a)*.9);f.rotation.y=a;f.rotation.x=-.22;}}else{const crown=new THREE.Mesh(new THREE.SphereGeometry(1.25,9,7),leaf);crown.position.y=2.8;g.add(crown);}g.position.set(x,0,z);scene.add(g);props.push(g)}
 for(let z=22;z>-245;z-=18){makeTree(-11.5,z,Math.random()>.55);makeTree(12.1,z-8,Math.random()>.65)}
+// A covered linkway beside the HDB blocks, common in Singapore estates.
+for(let z=8;z>-225;z-=36){const walk=new THREE.Group();box(walk,1.8,.12,15,mat(0x9b9b8e),-10.2,2.65,0);for(const zz of [-6,6])box(walk,.12,2.7,.12,mat(0x777e7b),-10.2,1.3,zz);walk.position.z=z;scene.add(walk);props.push(walk)}
 // HDB-style residential blocks: repetitive windows, balcony bands and open void-deck base
 const hdbMats=[mat(0xb7b5a9),mat(0xd0c6b2),mat(0x9aaeb0),mat(0xc5b9a5)];
 function makeHDB(x,z,w,h,depth,colour){const g=new THREE.Group();box(g,w,h,depth,colour,0,h/2,0);box(g,w+.12,.22,depth+.12,mat(0x687b7d),0,h*.72,0);for(let yy=2.2;yy<h-1.2;yy+=1.65){for(let xx=-w/2+1.1;xx<w/2-.5;xx+=1.75){box(g,.85,.72,.055,window,xx,yy,depth/2+.035);box(g,.92,.08,.1,mat(0xd6d2c7),xx,yy-.42,depth/2+.07);}}// open void deck
@@ -76,27 +85,27 @@ function makeSignal(z){const g=new THREE.Group();box(g,.16,5,.16,dark,0,2.5,0);b
 makeSignal(-80);
 const bridge=new THREE.Group();box(bridge,18,.25,.5,mat(0xb8b9b0),0,7,0);box(bridge,.18,1.1,.18,dark,-8.7,6.45,0);box(bridge,.18,1.1,.18,dark,8.7,6.45,0);for(let x=-8;x<=8;x+=1)box(bridge,.05,.75,.05,white,x,7.45,0);bridge.position.z=-170;scene.add(bridge);props.push(bridge);
 // detailed neighbourhood bus stop shelter, pole, bench and passenger silhouettes
-function makeStop(z,n){const g=new THREE.Group();box(g,3.3,.16,4.4,mat(0xaaa99f),8.1,.05,0);box(g,3.4,.12,4.5,mat(0x537e88),8.1,2.75,0);for(const x of [6.5,9.7])box(g,.12,2.7,.12,dark,x,1.35,0);box(g,2.6,.12,.55,mat(0x52616a),8.1,.85,.9);box(g,.08,1.55,.08,dark,6.2,.8,-1.65);box(g,.72,.9,.08,mat(0xf1d34e),6.2,2.05,-1.65);box(g,.58,.5,.07,mat(0x287b9a),6.2,2.05,-1.59);for(let p=0;p<2;p++){cylinder(g,.17,.2,.95,mat(0x354d65),8.8-p*.9,.65,-.6,8);const head=new THREE.Mesh(new THREE.SphereGeometry(.19,8,7),mat(0xd2a27f));head.position.set(8.8-p*.9,1.28,-.6);g.add(head)}g.position.z=z;g.userData={served:false,n};scene.add(g);stops.push(g)}
+function makeStop(z,n){const g=new THREE.Group();box(g,3.3,.16,4.4,mat(0xaaa99f),8.1,.05,0);box(g,3.4,.12,4.5,mat(0x537e88),8.1,2.75,0);for(const x of [6.5,9.7])box(g,.12,2.7,.12,dark,x,1.35,0);box(g,2.6,.12,.55,mat(0x52616a),8.1,.85,.9);box(g,.08,1.55,.08,dark,6.2,.8,-1.65);box(g,.72,.9,.08,mat(0xf1d34e),6.2,2.05,-1.65);box(g,.58,.5,.07,mat(0x287b9a),6.2,2.05,-1.59);for(let p=0;p<2;p++){cylinder(g,.17,.2,.95,mat(0x354d65),8.8-p*.9,.65,-.6,8);const head=new THREE.Mesh(new THREE.SphereGeometry(.19,8,7),mat(0xd2a27f));head.position.set(8.8-p*.9,1.28,-.6);g.add(head)}g.scale.x=-1;g.position.z=z;g.userData={served:false,n};scene.add(g);stops.push(g)}
 // city bus, with front windscreen, side windows, destination panel and wheels
 const bus=new THREE.Group();scene.add(bus);
 box(bus,2.5,2.25,7.1,busWhite,0,1.55,0);box(bus,2.51,.62,7.12,busRed,0,.62,0);box(bus,2.52,.2,7.13,busYellow,0,1.03,0);
 box(bus,2.3,.86,2.15,glass,0,2.28,-2.46);box(bus,2.31,.62,.12,glass,0,2.12,3.58);
-box(bus,2.35,.38,.12,dark,0,3.0,-3.58);box(bus,1.45,.22,.08,mat(0x9ee5e8),0,3.0,-3.66);
+box(bus,2.35,.38,.12,dark,0,3.0,-3.58);box(bus,1.45,.22,.08,mat(0x9ee5e8),0,3.0,-3.66);box(bus,1.65,.16,.045,mat(0x132b31),0,2.68,-3.67);for(let i=0;i<5;i++)box(bus,.07,.07,.025,mat(0x8de9a6),-.55+i*.27,2.68,-3.70);box(bus,.42,.12,.08,mat(0x273b43),-1.28,2.85,-2.95);box(bus,.42,.12,.08,mat(0x273b43),1.28,2.85,-2.95);
 for(let z of [-1.45,.25,1.95])for(let side of [-1,1])box(bus,.055,.86,1.38,glass,side*1.265,2.23,z);
 box(bus,.08,1.25,.08,dark,1.3,1.9,-.62);box(bus,2.1,.08,.12,dark,0,1.3,-3.61);
 for(let side of [-1,1])for(let z of [-2.35,2.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.28,18),rubber);w.rotation.z=Math.PI/2;w.position.set(side*1.29,.62,z);bus.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.3,12),mat(0x9ba6a8));hub.rotation.z=Math.PI/2;hub.position.set(side*1.29,.62,z);bus.add(hub)}
 for(let x of [-.92,.92]){box(bus,.4,.26,.08,mat(0xfff2c0),x,1.55,-3.62);box(bus,.35,.2,.08,mat(0xb62b36),x,1.25,-3.62)}
 bus.position.set(0,0,6);
-const lanes=[-4,0,4];let lane=1,targetX=0,velocity=0,travel=0,score=0,served=0,paused=false,running=false,braking=false,stops=[],traffic=[],lastSpawn=0,collisionCooldown=0;
+const lanes=[-4,0,4];let lane=0,targetX=-4,velocity=0,travel=0,score=0,served=0,paused=false,running=false,braking=false,stops=[],traffic=[],lastSpawn=0,collisionCooldown=0;
 function makeCar(z){const g=new THREE.Group(),col=[mat(0x3b83a5),mat(0xd6d8d2),mat(0x292e35),mat(0x9b413b),mat(0xc4a34d)][Math.floor(Math.random()*5)];box(g,1.9,.85,3.2,col,0,.78,0);box(g,1.55,.55,1.5,glass,0,1.45,-.12);for(let side of [-1,1])for(let zz of [-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.16,12),rubber);w.rotation.z=Math.PI/2;w.position.set(side,.4,zz);g.add(w)}for(let x of [-.65,.65])box(g,.3,.17,.08,mat(0xf5e5b7),x,.8,-1.62);g.position.set(lanes[Math.floor(Math.random()*3)],0,z);scene.add(g);traffic.push(g)}
 let nextStop=0;
 function steer(d){if(!running||paused)return;lane=Math.max(0,Math.min(2,lane+d));targetX=lanes[lane]}
-function reset(){for(const a of [...traffic,...stops])scene.remove(a);traffic=[];stops=[];for(let i=0;i<5;i++)makeStop(-48-i*46,i+1);lane=1;targetX=0;velocity=0;travel=0;score=0;served=0;nextStop=0;lastSpawn=0;collisionCooldown=0;paused=false;running=true;braking=false;bus.position.x=0;document.querySelector('#finish').classList.add('hidden');document.querySelector('#start').classList.add('hidden');document.querySelector('#pause').textContent='Ⅱ';}
-function hud(){document.querySelector('#speed').textContent=Math.round(velocity*3.6)+' km/h';document.querySelector('#distance').textContent=Math.floor(travel)+' m';document.querySelector('#stops').textContent=served+' / 5';document.querySelector('#score').textContent=score;const s=stops.find(x=>!x.userData.served);if(s){const gap=Math.max(0,Math.round((6-s.position.z)*1.5));document.querySelector('#nav').textContent='Bus stop '+s.userData.n;document.querySelector('#subnav').textContent=gap>10?'Stop ahead · '+gap+' m · Keep left':'Approaching stop · Brake to serve';document.querySelector('#arrow').textContent='↑'}else{document.querySelector('#nav').textContent='Route complete';document.querySelector('#subnav').textContent='All stations served.'}}
+function reset(){for(const a of [...traffic,...stops])scene.remove(a);traffic=[];stops=[];for(let i=0;i<5;i++)makeStop(-48-i*46,i+1);lane=0;targetX=-4;velocity=0;travel=0;score=0;served=0;nextStop=0;lastSpawn=0;collisionCooldown=0;paused=false;running=true;braking=false;bus.position.x=-4;document.querySelector('#finish').classList.add('hidden');document.querySelector('#start').classList.add('hidden');document.querySelector('#pause').textContent='Ⅱ';}
+function hud(){document.querySelector('#speed').textContent=Math.round(velocity*3.6)+' km/h';document.querySelector('#distance').textContent=Math.floor(travel)+' m';document.querySelector('#stops').textContent=served+' / 5';document.querySelector('#score').textContent=score;const s=stops.find(x=>!x.userData.served);if(s){const gap=Math.max(0,Math.round((s.position.z-6)*1.5));document.querySelector('#nav').textContent='Bus stop '+s.userData.n;document.querySelector('#subnav').textContent=gap>10?'Stop ahead · '+gap+' m · Keep left':'Approaching stop · Brake to serve';document.querySelector('#arrow').textContent='↑'}else{document.querySelector('#nav').textContent='Route complete';document.querySelector('#subnav').textContent='All stations served.'}}
 function finish(){running=false;document.querySelector('#result').textContent='All 5 bus stops served · '+Math.floor(travel)+' m travelled · '+score+' points.';document.querySelector('#finish').classList.remove('hidden')}
-function tick(){requestAnimationFrame(tick);if(!running||paused){renderer.render(scene,camera);return}
-velocity=THREE.MathUtils.lerp(velocity,braking?0:15,.022);const dt=Math.min(.04,clock.getDelta());const dz=velocity*dt;travel+=dz;bus.position.x=THREE.MathUtils.lerp(bus.position.x,targetX,.09);bus.position.z=6+Math.sin(travel*.035)*.035;camera.position.x=THREE.MathUtils.lerp(camera.position.x,bus.position.x*.28,.035);camera.lookAt(bus.position.x*.2,1.6,-9);
-for(const s of stops){s.position.z+=dz;if(!s.userData.served&&Math.abs(s.position.z-6)<1.5){if(braking&&velocity<2.8&&Math.abs(bus.position.x-4)<2.3){s.userData.served=true;s.visible=false;served++;score+=500;if(served===5){hud();finish()}}else if(s.position.z>8){s.userData.served=true;s.visible=false;score=Math.max(0,score-150)}}}
+function tick(){requestAnimationFrame(tick);const dt=Math.min(.04,clock.getDelta());if(!running||paused){renderer.render(scene,camera);return}
+velocity=THREE.MathUtils.lerp(velocity,braking?0:15,.022);const dz=velocity*dt;travel+=dz;bus.position.x=THREE.MathUtils.lerp(bus.position.x,targetX,.09);bus.position.z=6+Math.sin(travel*.035)*.035;camera.position.x=THREE.MathUtils.lerp(camera.position.x,bus.position.x*.28,.035);camera.lookAt(bus.position.x*.2,1.6,-9);
+for(const s of stops){s.position.z+=dz;if(!s.userData.served&&Math.abs(s.position.z-6)<1.5){if(braking&&velocity<2.8&&Math.abs(bus.position.x+4)<2.3){s.userData.served=true;s.visible=false;served++;score+=500;if(served===5){hud();finish()}}else if(s.position.z>8){s.userData.served=true;s.visible=false;score=Math.max(0,score-150)}}}
 for(const t of traffic){t.position.z+=dz*.88;if(t.position.z>15){t.position.z=-155-Math.random()*65;t.position.x=lanes[Math.floor(Math.random()*3)]}if(collisionCooldown<=0&&Math.abs(t.position.z-6)<2.5&&Math.abs(t.position.x-bus.position.x)<2){score=Math.max(0,score-100);velocity*=.45;collisionCooldown=1.2;t.position.z=13}}
 collisionCooldown=Math.max(0,collisionCooldown-dt);lastSpawn+=dz;if(lastSpawn>29&&traffic.length<10){makeCar(-165-Math.random()*40);lastSpawn=0}
 for(const p of props){p.position.z+=dz*.78;if(p.position.z>38)p.position.z-=270}

@@ -1,62 +1,75 @@
-# 🚌 BUSSIM — City Route Runner
+# 🚌 BUSSIM — Singapore City Bus Simulator
 
-**A 3D bus-driving game you can play in your browser and install as an app.**
+**A Singapore-inspired 3D city bus game. Drive through neighbourhood streets, keep left and serve your bus stops.**
 
-> ### ▶️ [PLAY BUSSIM](https://saifami5678.github.io/busSim/)
->
-> Open the game, then tap **↓ INSTALL APP** in the game interface when your browser offers installation.
+<div align="center">
 
-[![Open BUSSIM](https://img.shields.io/badge/PLAY-BUSSIM-0b6076?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saifami5678.github.io/busSim/)
+[![▶ PLAY BUSSIM](https://img.shields.io/badge/▶_PLAY_BUSSIM-1C6878?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saifami5678.github.io/busSim/)
 
-## Install BUSSIM
+[![↓ INSTALL BUSSIM](https://img.shields.io/badge/↓_INSTALL_BUSSIM-C08B24?style=for-the-badge&logo=android&logoColor=white)](https://saifami5678.github.io/busSim/)
 
-1. Open **[BUSSIM — Play and Install](https://saifami5678.github.io/busSim/)** using a supported browser.
-2. When the game loads, look for the **↓ INSTALL APP** button in the interface.
-3. Tap it and follow your browser's installation prompt.
-4. Launch BUSSIM from your device's app list or home screen.
+*Tap INSTALL BUSSIM to open the game, then use the in-game install prompt or your browser's **Install app / Add to Home screen** option.*
 
-If the install button is not available, open the browser menu and choose **Install app** or **Add to Home screen** (the wording depends on your browser and device).
+</div>
 
-**Note:** GitHub Pages must be enabled for the Play link to work. In this repository, go to **Settings → Pages → Deploy from a branch**, select **main** and **/(root)**, then save.
+> **Installation note:** GitHub README pages cannot trigger an app installation directly. The INSTALL BUSSIM button opens the hosted game, where your browser can install it as a Progressive Web App (PWA). On some browsers, use the browser menu if the in-game install prompt is not shown.
 
-## Features
+## 🇸🇬 Singapore-inspired environment
 
-- 3D yellow bus and a following camera.
-- Three-lane city road and traffic.
-- Five bus stations to serve.
-- Navigation instructions, distance and score tracking.
-- Lane-changing and braking controls.
+- HDB-style residential blocks with open void-deck details and rows of windows.
+- Tropical trees, palms, neighbourhood shophouses and street lighting.
+- Left-side bus-stop shelters, passenger figures and stop signs.
+- Singapore-inspired road layout, yellow kerb markings and a red bus-lane section.
+- Three-lane traffic, local-style street furniture and a pedestrian bridge.
+- A detailed red-and-white city bus with destination display and passenger windows.
+
+## Gameplay
+
+- Drive along the route and serve all five bus stops.
+- Keep to the left-side bus-stop lane and brake to a complete stop at each station.
+- Change lanes to navigate around traffic.
+- Speed, distance, stops served and score are displayed on the HUD.
 - Keyboard and mobile touch controls.
-- Installable app experience with a home-screen icon.
-- Service worker caching and update checks.
+- Pause and restart support.
 
 ## Controls
 
 | Control | Action |
 |---|---|
 | Left / Right arrows or A / D | Change lanes |
-| Space | Brake (hold) |
+| Hold Space | Brake |
 | P | Pause / resume |
-| On-screen buttons | Mobile controls |
+| On-screen buttons | Mobile steering and braking |
 
-## Updates and offline use
+## Install BUSSIM
 
-BUSSIM checks for updated game files when the installed app is opened or brought back into view. When a new repository version is published through GitHub Pages, the service worker can install the update and refresh the app.
+1. Open the **[BUSSIM game](https://saifami5678.github.io/busSim/)** in Chrome or another supported browser.
+2. Wait for the game to load.
+3. Tap **↓ INSTALL** if it appears in the game.
+4. If it does not appear, open the browser menu and select **Install app** or **Add to Home screen**.
+5. Launch BUSSIM from your home screen or app list.
 
-An internet connection is required to check for updates and to load the Three.js library. Previously cached files may remain available offline, but the full game experience is not guaranteed offline.
+## Automatic updates
 
-## Run locally
+BUSSIM checks for updated files when the app opens and when it returns to the foreground. When updated files are published through GitHub Pages, the service worker can install the new version and refresh the game.
 
-1. Download or clone this repository.
-2. Open `index.html` in a modern browser.
-3. Press **START ROUTE**.
+An internet connection is needed to check for updates and load the Three.js library. Some files may be cached, but full offline gameplay is not guaranteed.
+
+## Publish with GitHub Pages
+
+If the Play and Install links are not working yet:
+
+1. Open this repository's **Settings → Pages**.
+2. Under **Build and deployment**, choose **Deploy from a branch**.
+3. Select branch **main** and folder **/(root)**.
+4. Save and wait for GitHub Pages to publish.
 
 ## Project files
 
-- `index.html` — game and interface
-- `manifest.json` — installable app settings
+- `index.html` — 3D game, environment and controls
+- `manifest.json` — PWA installation settings
 - `sw.js` — caching and update worker
 - `icon.svg` — app icon
-- `README.md` — this guide
+- `README.md` — project guide
 
 Built with HTML, CSS, JavaScript and Three.js.

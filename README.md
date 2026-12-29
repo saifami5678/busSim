@@ -1,6 +1,6 @@
 # 🚌 BUSSIM — Singapore City Bus Simulator
 
-**A low-poly 3D Singapore-inspired bus driving game with driver-seat first-person view, junction choices, HDB estates, covered linkways and neighbourhood roads.**
+**A faceted low-poly 3D Singapore-inspired bus driving game with driver-seat first-person view, junction choices, automatic bus-stop braking, HDB estates, covered linkways and an extended 12-stop neighbourhood route.**
 
 <div align="center">
 
@@ -28,20 +28,23 @@
 
 ## Gameplay
 
-- Drive along the route and serve all five bus stops.
+- Drive the extended route and serve all 12 bus stops.
+- Toggle **AUTO STOP** in the main menu. When enabled, BUSSIM automatically brakes at each stop, pauses for a short boarding dwell, then continues the route.
+- Bus-stop shelters and passenger figures are placed beside the left kerb, outside the driving lanes.
 - Begin in the left lane, pull alongside each left-side bus stop and brake to a complete stop.
 - Avoid traffic and watch your speed as you approach each stop.
 - Change lanes to navigate around traffic.
 - Speed, distance, stops served and score are displayed on the HUD.
 - Keyboard and mobile touch controls.
 - Pause and restart support.
+- A dedicated main menu with a new-service button and auto-stop setting.
 
 ## Controls
 
 | Control | Action |
 |---|---|
 | Left / Right arrows or A / D | Change lanes |
-| Hold Space | Brake |
+| Hold Space | Manual brake (works with auto-stop off too) |
 | P | Pause / resume |
 | On-screen buttons | Mobile steering and braking |
 

@@ -1,35 +1,62 @@
-# BUSSIM — City Route Runner
+# 🚌 BUSSIM — City Route Runner
 
-A browser-based 3D bus-driving game built with HTML, CSS, JavaScript and Three.js.
+**A 3D bus-driving game you can play in your browser and install as an app.**
 
-## Play locally
+> ### ▶️ [PLAY BUSSIM](https://saifami5678.github.io/busSim/)
+>
+> Open the game, then tap **↓ INSTALL APP** in the game interface when your browser offers installation.
+
+[![Open BUSSIM](https://img.shields.io/badge/PLAY-BUSSIM-0b6076?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saifami5678.github.io/busSim/)
+
+## Install BUSSIM
+
+1. Open **[BUSSIM — Play and Install](https://saifami5678.github.io/busSim/)** using a supported browser.
+2. When the game loads, look for the **↓ INSTALL APP** button in the interface.
+3. Tap it and follow your browser's installation prompt.
+4. Launch BUSSIM from your device's app list or home screen.
+
+If the install button is not available, open the browser menu and choose **Install app** or **Add to Home screen** (the wording depends on your browser and device).
+
+**Note:** GitHub Pages must be enabled for the Play link to work. In this repository, go to **Settings → Pages → Deploy from a branch**, select **main** and **/(root)**, then save.
+
+## Features
+
+- 3D yellow bus and a following camera.
+- Three-lane city road and traffic.
+- Five bus stations to serve.
+- Navigation instructions, distance and score tracking.
+- Lane-changing and braking controls.
+- Keyboard and mobile touch controls.
+- Installable app experience with a home-screen icon.
+- Service worker caching and update checks.
+
+## Controls
+
+| Control | Action |
+|---|---|
+| Left / Right arrows or A / D | Change lanes |
+| Space | Brake (hold) |
+| P | Pause / resume |
+| On-screen buttons | Mobile controls |
+
+## Updates and offline use
+
+BUSSIM checks for updated game files when the installed app is opened or brought back into view. When a new repository version is published through GitHub Pages, the service worker can install the update and refresh the app.
+
+An internet connection is required to check for updates and to load the Three.js library. Previously cached files may remain available offline, but the full game experience is not guaranteed offline.
+
+## Run locally
+
 1. Download or clone this repository.
 2. Open `index.html` in a modern browser.
 3. Press **START ROUTE**.
 
-The game loads Three.js from jsDelivr, so an internet connection is needed.
+## Project files
 
-## Controls
-- **Left / Right arrows** or **A / D**: change lanes.
-- **Space**: brake (hold).
-- **P**: pause or resume.
-- On mobile: use the on-screen LEFT, BRAKE and RIGHT controls.
+- `index.html` — game and interface
+- `manifest.json` — installable app settings
+- `sw.js` — caching and update worker
+- `icon.svg` — app icon
+- `README.md` — this guide
 
-## Objective
-Drive along the three-lane city road, avoid traffic and brake when you reach each of the five bus stops. Stopping correctly earns points. Missing a stop reduces your score.
-
-## Publish with GitHub Pages
-1. Open the repository's **Settings** tab.
-2. Select **Pages** from the left sidebar.
-3. Under **Build and deployment**, choose **Deploy from a branch**.
-4. Select branch **main** and folder **/(root)**, then save.
-5. Wait for GitHub Pages to publish the site. The published URL will be shown in the Pages section.
-
-## Project structure
-```
-busSim/
-├── index.html
-└── README.md
-```
-
-No build tools or installation are required.
+Built with HTML, CSS, JavaScript and Three.js.

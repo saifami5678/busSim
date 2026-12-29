@@ -2,94 +2,123 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>BUSSIM — City Route Runner</title>
-<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#07101c"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg">
+<title>BUSSIM — Singapore City Bus Simulator</title>
+<meta name="description" content="Drive a city bus through a Singapore-inspired 3D neighbourhood.">
+<link rel="manifest" href="./manifest.json"><meta name="theme-color" content="#101b26">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg">
 <style>
-:root{color-scheme:dark;--cyan:#55e6ff;--ink:#08111e}*{box-sizing:border-box}body{margin:0;background:#07101c;color:#eef8ff;font:15px system-ui,Segoe UI,sans-serif;overflow:hidden}canvas{display:block;width:100vw;height:100vh}.hud{position:fixed;inset:0;pointer-events:none}.top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px;gap:12px}.brand,.stat,.navbox,.panel{background:#081827d9;border:1px solid #5ee5ff44;border-radius:14px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(10px)}.brand{padding:10px 15px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.stat{padding:9px 13px;min-width:90px}.stat small{display:block;color:#8ba8bb;font-size:10px;letter-spacing:1px}.stat b{font-size:19px}.navbox{position:absolute;top:86px;left:18px;padding:12px 16px;max-width:260px}.navbox strong{color:var(--cyan)}.navbox small{display:block;color:#9ab2c4;margin-top:3px}.arrow{font-size:28px;color:var(--cyan);display:inline-block;margin-right:8px}.controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}.button{border:1px solid #72eaff66;background:#0b2638eF;color:#f2fbff;border-radius:14px;padding:13px 19px;font-weight:800;font-size:14px;min-width:76px;box-shadow:0 5px 18px #0005;touch-action:manipulation}.button:active{transform:scale(.96);background:#15506a}.button.primary{background:#0d6076}.side{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;pointer-events:auto}.overlay{position:fixed;inset:0;background:linear-gradient(#06111dcc,#06111de8);display:grid;place-items:center;padding:20px}.panel{max-width:480px;width:100%;padding:28px;text-align:center;pointer-events:auto}.panel h1{font-size:34px;letter-spacing:3px;margin:0 0 8px}.panel h1 span{color:var(--cyan)}.panel p{color:#a9c0d1;line-height:1.55}.panel .button{margin-top:12px}.hint{font-size:12px;color:#7894a7;margin-top:15px}.hidden{display:none}.install-btn{border-color:#55e6ff;background:#0c5266;color:#fff}.install-btn[hidden]{display:none}@media(max-width:600px){.top{padding:10px}.brand{font-size:12px}.stat{min-width:66px;padding:7px}.stat b{font-size:15px}.navbox{top:72px;left:10px}.controls{bottom:12px;gap:6px}.button{min-width:62px;padding:12px 13px}.side{right:10px;bottom:76px}}
+:root{color-scheme:dark;--cyan:#8de9f3;--panel:#101d2be8;--line:#ffffff20}
+*{box-sizing:border-box}body{margin:0;background:#101b26;color:#f5fbff;font:14px Inter,system-ui,Segoe UI,sans-serif;overflow:hidden}canvas{display:block;width:100vw;height:100vh}
+.hud{position:fixed;inset:0;pointer-events:none}.top{display:flex;justify-content:space-between;align-items:flex-start;padding:17px;gap:12px}
+.brand,.stat,.navbox,.panel,.route-pill{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:0 10px 30px #0005;backdrop-filter:blur(12px)}
+.brand{padding:11px 15px;font-weight:950;letter-spacing:2px}.brand span{color:#f2c94c}.brand small{display:block;font-size:9px;letter-spacing:2.1px;color:#a9bfcc;font-weight:650;margin-top:3px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.stat{padding:9px 13px;min-width:88px}.stat small{display:block;color:#9cb2c0;font-size:9px;letter-spacing:1.1px}.stat b{font-size:19px}
+.navbox{position:absolute;top:91px;left:17px;padding:12px 15px;max-width:265px}.navbox strong{color:var(--cyan)}.navbox small{display:block;color:#adc0cb;margin-top:4px;line-height:1.35}.arrow{font-size:25px;color:var(--cyan);display:inline-block;margin-right:9px}
+.route-pill{position:absolute;top:91px;right:17px;padding:9px 12px;color:#d4e4eb;font-size:11px;letter-spacing:.5px}.route-pill b{color:#f4d16b}
+.controls{position:absolute;bottom:17px;left:50%;transform:translateX(-50%);display:flex;gap:9px;pointer-events:auto}
+.button{border:1px solid #ffffff2a;background:#102b3deF;color:#f5fbff;border-radius:12px;padding:12px 17px;font-weight:800;font-size:12px;letter-spacing:.4px;min-width:73px;box-shadow:0 6px 20px #0005;touch-action:manipulation}
+.button:active{transform:scale(.96);background:#20546b}.button.primary{background:#b32635;border-color:#ff8790}.button.brake{background:#b17a1b;border-color:#f4d16b}
+.side{position:absolute;right:17px;bottom:17px;display:flex;gap:8px;pointer-events:auto}.install-btn{border-color:#f2cf66;background:#9c6d13;color:#fff}.install-btn[hidden]{display:none}
+.overlay{position:fixed;inset:0;background:linear-gradient(135deg,#08131bdc,#0b1b28e8);display:grid;place-items:center;padding:20px}.panel{max-width:490px;width:100%;padding:30px;text-align:center;pointer-events:auto}.panel h1{font-size:36px;letter-spacing:3px;margin:0 0 8px}.panel h1 span{color:#f2c94c}.panel p{color:#b3c7d2;line-height:1.6}.panel .button{margin-top:12px}.hint{font-size:11px;color:#91a8b5;margin-top:16px;line-height:1.5}.eyebrow{font-size:10px;letter-spacing:2px;color:#8de9f3;font-weight:800;margin-bottom:9px}.hidden{display:none}
+@media(max-width:650px){.top{padding:9px}.brand{font-size:11px;padding:9px}.stat{min-width:61px;padding:7px}.stat b{font-size:15px}.navbox{top:75px;left:9px;max-width:220px;padding:10px}.route-pill{top:75px;right:9px;font-size:9px}.controls{bottom:10px;gap:5px}.button{min-width:58px;padding:12px 10px;font-size:10px}.side{right:9px;bottom:70px;gap:5px}}
 </style>
 </head>
 <body>
-<canvas id="game"></canvas>
+<canvas id="game" aria-label="BUSSIM 3D Singapore city bus driving game"></canvas>
 <div class="hud" id="hud">
- <div class="top"><div class="brand">BUS<span>SIM</span> / CITY ROUTE</div><div class="stats">
-  <div class="stat"><small>DISTANCE</small><b id="distance">0 m</b></div><div class="stat"><small>STOPS</small><b id="stops">0 / 5</b></div><div class="stat"><small>SCORE</small><b id="score">0</b></div>
+ <div class="top"><div class="brand">BUS<span>SIM</span><small>SINGAPORE CITY ROUTE</small></div><div class="stats">
+  <div class="stat"><small>SPEED</small><b id="speed">0 km/h</b></div><div class="stat"><small>DISTANCE</small><b id="distance">0 m</b></div><div class="stat"><small>STOPS</small><b id="stops">0 / 5</b></div><div class="stat"><small>SCORE</small><b id="score">0</b></div>
  </div></div>
- <div class="navbox"><span class="arrow" id="arrow">↑</span><strong id="nav">Follow the route</strong><small id="subnav">Stay on the road and reach the next stop.</small></div>
- <div class="controls"><button class="button" id="left">◀ LEFT</button><button class="button" id="brake">BRAKE</button><button class="button" id="right">RIGHT ▶</button></div>
- <div class="side"><button class="button install-btn" id="installBtn" hidden>↓ INSTALL APP</button><button class="button" id="pause">Ⅱ</button><button class="button" id="sound">♪ ON</button></div>
+ <div class="navbox"><span class="arrow" id="arrow">↑</span><strong id="nav">Ready for service</strong><small id="subnav">Follow the road and serve each bus stop.</small></div>
+ <div class="route-pill">SERVICE <b>SG-05</b> · LEFT-HAND TRAFFIC</div>
+ <div class="controls"><button class="button" id="left">◀ LEFT</button><button class="button brake" id="brake">BRAKE</button><button class="button" id="right">RIGHT ▶</button></div>
+ <div class="side"><button class="button install-btn" id="installBtn" hidden>↓ INSTALL</button><button class="button" id="pause">Ⅱ</button></div>
 </div>
-<div class="overlay" id="start"><div class="panel"><h1>BUS<span>SIM</span></h1><p>Drive through the city, follow the navigation arrows and stop at all five bus stations. Change lanes to avoid traffic.</p><button class="button primary" id="startBtn">START ROUTE</button><div class="hint">Keyboard: ← → or A / D to steer · SPACE to brake · P to pause</div></div></div>
-<div class="overlay hidden" id="finish"><div class="panel"><h1>ROUTE <span>COMPLETE</span></h1><p id="result">You completed the route.</p><button class="button primary" id="again">DRIVE AGAIN</button></div></div>
+<div class="overlay" id="start"><div class="panel"><div class="eyebrow">SINGAPORE · CITY SERVICE</div><h1>BUS<span>SIM</span></h1><p>Take the wheel of a city bus. Cruise past HDB blocks, tropical greenery and neighbourhood streets. Keep left, watch the traffic and brake carefully at every bus stop.</p><button class="button primary" id="startBtn">START SERVICE</button><div class="hint">STEER: ← → or A / D · BRAKE: hold SPACE · PAUSE: P<br>Mobile: use the on-screen controls. Serve all 5 stops to finish.</div></div></div>
+<div class="overlay hidden" id="finish"><div class="panel"><div class="eyebrow">END OF SERVICE</div><h1>ROUTE <span>COMPLETE</span></h1><p id="result">You completed the route.</p><button class="button primary" id="again">DRIVE AGAIN</button></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (()=>{'use strict';
-const canvas=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8df);scene.fog=new THREE.Fog(0x9bc8df,45,175);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,240);camera.position.set(0,7,13);
+const canvas=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc5d2);scene.fog=new THREE.Fog(0x9bc5d2,65,205);
+const camera=new THREE.PerspectiveCamera(59,innerWidth/innerHeight,.1,280);camera.position.set(0,7.2,14);
 const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-scene.add(new THREE.HemisphereLight(0xe5f6ff,0x53634d,2));const sun=new THREE.DirectionalLight(0xfff0d4,2.3);sun.position.set(-12,25,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
-const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
-const roadMat=mat(0x303943),lineMat=mat(0xe5e8df),grassMat=mat(0x4e8b58),yellow=mat(0xffc928,.48),glass=mat(0x173d54,.3),rubber=mat(0x111820),white=mat(0xf1f3ed),red=mat(0xe34b3d),blue=mat(0x3988b8),dark=mat(0x1b2630);
-function cube(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-cube(scene,220,.3,260,grassMat,0,-.3,-80);cube(scene,12,.12,250,roadMat,0,-.08,-80);
-for(let x of [-4,4])for(let z=30;z>-205;z-=12)cube(scene,.12,.025,5,lineMat,x,.01,z);
-for(let side of [-1,1]){cube(scene,1,.15,250,mat(0x777f82),side*6.55,-.02,-80);for(let z=25;z>-210;z-=10){const h=5+Math.random()*13,w=4+Math.random()*5;const b=cube(scene,w,h,w+1,mat([0x9caeb6,0xc5b9a4,0x829aa7,0xb4a7a0][Math.floor(Math.random()*4)]),side*(11+Math.random()*8),h/2-0.1,z);b.userData.baseZ=z;}}
-const bus=new THREE.Group();scene.add(bus);cube(bus,2.45,1.65,5.3,yellow,0,1.25,0);cube(bus,2.3,.72,2.9,glass,0,2.38,-.45);cube(bus,2.25,.55,.18,white,0,1.45,-2.72);cube(bus,2.3,.25,.2,dark,0,.55,-2.72);cube(bus,.45,.3,.12,white,-.78,1.65,-2.83);cube(bus,.45,.3,.12,white,.78,1.65,-2.83);cube(bus,1.9,.65,.08,glass,0,2.35,2.7);for(let x of [-1.28,1.28])for(let z of [-1.7,1.7]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.25,16),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.62,z);bus.add(wheel);}bus.position.set(0,0,5);
-const lanes=[-4,0,4];let lane=1,targetX=0,velocity=0,travel=0,score=0,served=0,paused=false,running=false,soundOn=true,stops=[],traffic=[],lastSpawn=0,stationIndex=0,braking=false;
-function makeCar(z){const g=new THREE.Group(),colors=[red,blue,white,mat(0x282d38)];cube(g,1.9,1.05,3.3,colors[Math.floor(Math.random()*colors.length)],0,.8,0);cube(g,1.65,.55,1.6,glass,0,1.48,-.2);for(let x of [-1,1])for(let zz of [-1.05,1.05]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),rubber);w.rotation.z=Math.PI/2;w.position.set(x,.42,zz);g.add(w);}g.position.set(lanes[Math.floor(Math.random()*3)],0,z);scene.add(g);traffic.push(g);}
-function makeStop(z,n){const g=new THREE.Group();cube(g,2.5,.15,2.2,mat(0x777f87),-7,.05,0);cube(g,.12,2,.12,dark,-8.1,1,0);cube(g,1.3,.85,.12,blue,-8.1,2,0);cube(g,.7,.35,.08,white,-8.1,2,.08);const sign=cube(g,.6,.5,.08,yellow,-8.1,2.7,0);g.position.z=z;g.userData={served:false,n};scene.add(g);stops.push(g);}
-for(let i=0;i<5;i++)makeStop(-48-i*43,i+1);
-function steer(d){if(!running||paused)return;lane=Math.max(0,Math.min(2,lane+d));targetX=lanes[lane];}
-function reset(){for(const a of [...traffic,...stops])scene.remove(a);traffic=[];stops=[];for(let i=0;i<5;i++)makeStop(-48-i*43);lane=1;targetX=0;velocity=0;travel=0;score=0;served=0;stationIndex=0;lastSpawn=0;paused=false;running=true;bus.position.x=0;document.querySelector('#finish').classList.add('hidden');document.querySelector('#start').classList.add('hidden');document.querySelector('#pause').textContent='Ⅱ';}
-function updateHud(){document.querySelector('#distance').textContent=Math.floor(travel)+' m';document.querySelector('#stops').textContent=served+' / 5';document.querySelector('#score').textContent=score;const next=stops.find(s=>!s.userData.served);if(next){const gap=Math.max(0,Math.round((5-next.position.z)*2));document.querySelector('#nav').textContent='Bus stop '+next.userData.n;document.querySelector('#subnav').textContent=gap>8?'Stop ahead · '+gap+' m':'Brake and stop at the station';document.querySelector('#arrow').textContent='↑';}}
-function end(){running=false;document.querySelector('#result').textContent='All 5 stations served · '+Math.floor(travel)+' m travelled · Score '+score+'.';document.querySelector('#finish').classList.remove('hidden');}
-function tick(){requestAnimationFrame(tick);if(!running||paused){renderer.render(scene,camera);return;}velocity=THREE.MathUtils.lerp(velocity,braking?0:17,.035);const dz=velocity*.016;travel+=dz;bus.position.x=THREE.MathUtils.lerp(bus.position.x,targetX,.12);bus.position.z=5+Math.sin(travel*.025)*.05;camera.position.x=THREE.MathUtils.lerp(camera.position.x,bus.position.x*.35,.04);camera.lookAt(bus.position.x*.25,1,-8);
-for(const s of stops){s.position.z+=dz;if(!s.userData.served&&Math.abs(s.position.z-5)<1.2){if(braking&&velocity<4){s.userData.served=true;served++;score+=500; s.visible=false;if(served===5){updateHud();end();}}else if(s.position.z>7){s.userData.served=true;s.visible=false;score=Math.max(0,score-100);}}}
-for(const t of traffic){t.position.z+=dz;if(t.position.z>10){t.position.z=-145-Math.random()*40;t.position.x=lanes[Math.floor(Math.random()*3)];}if(Math.abs(t.position.z-5)<2.2&&Math.abs(t.position.x-bus.position.x)<2){score=Math.max(0,score-1);t.position.z=9;}}
-lastSpawn+=dz;if(lastSpawn>24&&traffic.length<9){makeCar(-155-Math.random()*30);lastSpawn=0;}
-for(const b of scene.children){if(b.userData.baseZ!==undefined){b.position.z=b.userData.baseZ+((travel*.6)%220);if(b.position.z>30)b.position.z-=220;}}
-score+=Math.floor(dz*.2);updateHud();renderer.render(scene,camera);}
-document.querySelector('#startBtn').onclick=reset;document.querySelector('#again').onclick=reset;document.querySelector('#left').onclick=()=>steer(-1);document.querySelector('#right').onclick=()=>steer(1);document.querySelector('#brake').onpointerdown=()=>braking=true;document.querySelector('#brake').onpointerup=document.querySelector('#brake').onpointercancel=()=>braking=false;
-document.querySelector('#pause').onclick=()=>{if(!running)return;paused=!paused;document.querySelector('#pause').textContent=paused?'▶':'Ⅱ';};document.querySelector('#sound').onclick=()=>{soundOn=!soundOn;document.querySelector('#sound').textContent=soundOn?'♪ ON':'♪ OFF';};
-addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))steer(-1);if(['ArrowRight','d','D'].includes(e.key))steer(1);if(e.code==='Space'){e.preventDefault();braking=true;}if(e.key.toLowerCase()==='p')document.querySelector('#pause').click();});addEventListener('keyup',e=>{if(e.code==='Space')braking=false;});
-addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
-updateHud();tick();
+scene.add(new THREE.HemisphereLight(0xeaf8ff,0x52604b,2.0));const sun=new THREE.DirectionalLight(0xffe7c1,2.2);sun.position.set(-18,28,12);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.82)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const asphalt=mat(0x343b40),white=mat(0xf1eee1),yellowLine=mat(0xe4c44c),grass=mat(0x56865a),kerb=mat(0xb6b6a9),dark=mat(0x17232b),glass=mat(0x1b4356,.3),rubber=mat(0x101418),busRed=mat(0xb52235,.5),busWhite=mat(0xf2eee4,.55),busYellow=mat(0xf2c94c,.55),leaf=mat(0x27734d),trunk=mat(0x765238),window=mat(0x45616d,.45);
+function box(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function cylinder(parent,r1,r2,h,m,x,y,z,segments=10){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
+box(scene,250,.3,300,grass,0,-.35,-95);box(scene,13,.16,280,asphalt,0,-.12,-90);
+// kerbs, footpaths and Singapore-style yellow edge markings
+for(const side of [-1,1]){box(scene,1.1,.18,280,kerb,side*7.05,-.03,-90);box(scene,.09,.025,280,yellowLine,side*6.52,.02,-90);box(scene,5,.12,280,mat(0xc6c2b7),side*9.9,-.08,-90);}
+for(let x of [-2,2])for(let z=26;z>-250;z-=12)box(scene,.13,.025,5.6,white,x,.015,z);
+// red bus lane patch on the kerb-side lane, with BUS lettering implied by repeated blocks
+box(scene,3.7,.025,70,mat(0x7c3b3b),3.95,.015,-150);
+for(let z=-35;z>-215;z-=38)box(scene,2.4,.028,5.5,mat(0x9a4c49),3.95,.035,z);
+// roadside utility poles and street lights
+const props=[];
+function makeLamp(x,z){const g=new THREE.Group();cylinder(g,.09,.11,4,dark,0,2,0);box(g,1.2,.09,.1,dark,x<0?-.48:.48,3.95,0);const lamp= new THREE.Mesh(new THREE.BoxGeometry(.35,.12,.3),mat(0xffe7a1));lamp.position.set(x<0?-.95:.95,3.88,0);g.add(lamp);g.position.set(x,0,z);scene.add(g);props.push(g)}
+for(let z=18;z>-235;z-=24){makeLamp(-7.9,z);}
+// Tropical trees and palms
+function makeTree(x,z,palm=false){const g=new THREE.Group();cylinder(g,.2,.28,2.2,trunk,0,1.1,0);if(palm){for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const f=box(g,.18,.12,2.2,leaf,Math.sin(a)*.9,2.25+Math.cos(a)*.35,Math.cos(a)*.9);f.rotation.y=a;f.rotation.x=-.22;}}else{const crown=new THREE.Mesh(new THREE.SphereGeometry(1.25,9,7),leaf);crown.position.y=2.8;g.add(crown);}g.position.set(x,0,z);scene.add(g);props.push(g)}
+for(let z=22;z>-245;z-=18){makeTree(-11.5,z,Math.random()>.55);makeTree(12.1,z-8,Math.random()>.65)}
+// HDB-style residential blocks: repetitive windows, balcony bands and open void-deck base
+const hdbMats=[mat(0xb7b5a9),mat(0xd0c6b2),mat(0x9aaeb0),mat(0xc5b9a5)];
+function makeHDB(x,z,w,h,depth,colour){const g=new THREE.Group();box(g,w,h,depth,colour,0,h/2,0);box(g,w+.12,.22,depth+.12,mat(0x687b7d),0,h*.72,0);for(let yy=2.2;yy<h-1.2;yy+=1.65){for(let xx=-w/2+1.1;xx<w/2-.5;xx+=1.75){box(g,.85,.72,.055,window,xx,yy,depth/2+.035);box(g,.92,.08,.1,mat(0xd6d2c7),xx,yy-.42,depth/2+.07);}}// open void deck
+box(g,w*.86,2.0,depth+.08,mat(0x78847f),0,1.0,depth/2+.08);for(let xx=-w/2+.5;xx<w/2;xx+=2.6)box(g,.22,2.2,depth+.18,mat(0xddd5c5),xx,1.1,depth/2+.14);
+g.position.set(x,0,z);scene.add(g);props.push(g)}
+for(let i=0;i<9;i++){makeHDB(-17-(i%2)*2,-12-i*27,8,12+(i%3)*3,8,hdbMats[i%4]);makeHDB(18+(i%2)*2,-24-i*27,8,13+(i%3)*2,8,hdbMats[(i+1)%4]);}
+// shophouse row for a neighbourhood centre
+function makeShop(z){const g=new THREE.Group();for(let i=0;i<3;i++){const x=i*4.1;box(g,4,5.1,5,mat([0xd5b58e,0xa9b8b2,0xd3a5a0][i]),x,2.55,0);box(g,3.7,1.5,.08,mat(0x35525c),x,1.65,2.54);box(g,4.1,.22,5.2,mat(0x9d4e3f),x,5.15,0);box(g,4.1,.16,5.2,mat(0xe4d6b8),x,.12,0);}g.position.set(-23,0,z);scene.add(g);props.push(g)}
+makeShop(-115);
+// traffic lights and overhead pedestrian bridge
+function makeSignal(z){const g=new THREE.Group();box(g,.16,5,.16,dark,0,2.5,0);box(g,1.15,2.5,.45,dark,.3,4,0);for(let i=0;i<3;i++){const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),mat([0xe14d46,0xe7b94b,0x46bd76][i]));bulb.position.set(.3,4.8-i*.75,.26);g.add(bulb)}g.position.set(-6.8,0,z);scene.add(g);props.push(g)}
+makeSignal(-80);
+const bridge=new THREE.Group();box(bridge,18,.25,.5,mat(0xb8b9b0),0,7,0);box(bridge,.18,1.1,.18,dark,-8.7,6.45,0);box(bridge,.18,1.1,.18,dark,8.7,6.45,0);for(let x=-8;x<=8;x+=1)box(bridge,.05,.75,.05,white,x,7.45,0);bridge.position.z=-170;scene.add(bridge);props.push(bridge);
+// detailed neighbourhood bus stop shelter, pole, bench and passenger silhouettes
+function makeStop(z,n){const g=new THREE.Group();box(g,3.3,.16,4.4,mat(0xaaa99f),-8.1,.05,0);box(g,3.4,.12,4.5,mat(0x537e88),-8.1,2.75,0);for(const x of [-9.7,-6.5])box(g,.12,2.7,.12,dark,x,1.35,0);box(g,2.6,.12,.55,mat(0x52616a),-8.1,.85,.9);box(g,.08,1.55,.08,dark,-6.2,.8,-1.65);box(g,.72,.9,.08,mat(0xf1d34e),-6.2,2.05,-1.65);box(g,.58,.5,.07,mat(0x287b9a),-6.2,2.05,-1.59);for(let p=0;p<2;p++){cylinder(g,.17,.2,.95,mat(0x354d65),-8.8+p*.9,.65,-.6,8);const head=new THREE.Mesh(new THREE.SphereGeometry(.19,8,7),mat(0xd2a27f));head.position.set(-8.8+p*.9,1.28,-.6);g.add(head)}g.position.z=z;g.userData={served:false,n};scene.add(g);stops.push(g)}
+// city bus, with front windscreen, side windows, destination panel and wheels
+const bus=new THREE.Group();scene.add(bus);
+box(bus,2.5,2.25,7.1,busWhite,0,1.55,0);box(bus,2.51,.62,7.12,busRed,0,.62,0);box(bus,2.52,.2,7.13,busYellow,0,1.03,0);
+box(bus,2.3,.86,2.15,glass,0,2.28,-2.46);box(bus,2.31,.62,.12,glass,0,2.12,3.58);
+box(bus,2.35,.38,.12,dark,0,3.0,-3.58);box(bus,1.45,.22,.08,mat(0x9ee5e8),0,3.0,-3.66);
+for(let z of [-1.45,.25,1.95])for(let side of [-1,1])box(bus,.055,.86,1.38,glass,side*1.265,2.23,z);
+box(bus,.08,1.25,.08,dark,1.3,1.9,-.62);box(bus,2.1,.08,.12,dark,0,1.3,-3.61);
+for(let side of [-1,1])for(let z of [-2.35,2.35]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.28,18),rubber);w.rotation.z=Math.PI/2;w.position.set(side*1.29,.62,z);bus.add(w);const hub=new THREE.Mesh(new THREE.CylinderGeometry(.2,.2,.3,12),mat(0x9ba6a8));hub.rotation.z=Math.PI/2;hub.position.set(side*1.29,.62,z);bus.add(hub)}
+for(let x of [-.92,.92]){box(bus,.4,.26,.08,mat(0xfff2c0),x,1.55,-3.62);box(bus,.35,.2,.08,mat(0xb62b36),x,1.25,-3.62)}
+bus.position.set(0,0,6);
+const lanes=[-4,0,4];let lane=1,targetX=0,velocity=0,travel=0,score=0,served=0,paused=false,running=false,braking=false,stops=[],traffic=[],lastSpawn=0,collisionCooldown=0;
+function makeCar(z){const g=new THREE.Group(),col=[mat(0x3b83a5),mat(0xd6d8d2),mat(0x292e35),mat(0x9b413b),mat(0xc4a34d)][Math.floor(Math.random()*5)];box(g,1.9,.85,3.2,col,0,.78,0);box(g,1.55,.55,1.5,glass,0,1.45,-.12);for(let side of [-1,1])for(let zz of [-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.16,12),rubber);w.rotation.z=Math.PI/2;w.position.set(side,.4,zz);g.add(w)}for(let x of [-.65,.65])box(g,.3,.17,.08,mat(0xf5e5b7),x,.8,-1.62);g.position.set(lanes[Math.floor(Math.random()*3)],0,z);scene.add(g);traffic.push(g)}
+let nextStop=0;
+function steer(d){if(!running||paused)return;lane=Math.max(0,Math.min(2,lane+d));targetX=lanes[lane]}
+function reset(){for(const a of [...traffic,...stops])scene.remove(a);traffic=[];stops=[];for(let i=0;i<5;i++)makeStop(-48-i*46,i+1);lane=1;targetX=0;velocity=0;travel=0;score=0;served=0;nextStop=0;lastSpawn=0;collisionCooldown=0;paused=false;running=true;braking=false;bus.position.x=0;document.querySelector('#finish').classList.add('hidden');document.querySelector('#start').classList.add('hidden');document.querySelector('#pause').textContent='Ⅱ';}
+function hud(){document.querySelector('#speed').textContent=Math.round(velocity*3.6)+' km/h';document.querySelector('#distance').textContent=Math.floor(travel)+' m';document.querySelector('#stops').textContent=served+' / 5';document.querySelector('#score').textContent=score;const s=stops.find(x=>!x.userData.served);if(s){const gap=Math.max(0,Math.round((s.position.z-6)*1.5));document.querySelector('#nav').textContent='Bus stop '+s.userData.n;document.querySelector('#subnav').textContent=gap>10?'Stop ahead · '+gap+' m · Keep left':'Approaching stop · Brake to serve';document.querySelector('#arrow').textContent='↑'}else{document.querySelector('#nav').textContent='Route complete';document.querySelector('#subnav').textContent='All stations served.'}}
+function finish(){running=false;document.querySelector('#result').textContent='All 5 bus stops served · '+Math.floor(travel)+' m travelled · '+score+' points.';document.querySelector('#finish').classList.remove('hidden')}
+function tick(){requestAnimationFrame(tick);if(!running||paused){renderer.render(scene,camera);return}
+velocity=THREE.MathUtils.lerp(velocity,braking?0:15,.022);const dt=Math.min(.04,clock.getDelta());const dz=velocity*dt;travel+=dz;bus.position.x=THREE.MathUtils.lerp(bus.position.x,targetX,.09);bus.position.z=6+Math.sin(travel*.035)*.035;camera.position.x=THREE.MathUtils.lerp(camera.position.x,bus.position.x*.28,.035);camera.lookAt(bus.position.x*.2,1.6,-9);
+for(const s of stops){s.position.z+=dz;if(!s.userData.served&&Math.abs(s.position.z-6)<1.5){if(braking&&velocity<2.8&&Math.abs(bus.position.x-4)<2.3){s.userData.served=true;s.visible=false;served++;score+=500;if(served===5){hud();finish()}}else if(s.position.z>8){s.userData.served=true;s.visible=false;score=Math.max(0,score-150)}}}
+for(const t of traffic){t.position.z+=dz*.88;if(t.position.z>15){t.position.z=-155-Math.random()*65;t.position.x=lanes[Math.floor(Math.random()*3)]}if(collisionCooldown<=0&&Math.abs(t.position.z-6)<2.5&&Math.abs(t.position.x-bus.position.x)<2){score=Math.max(0,score-100);velocity*=.45;collisionCooldown=1.2;t.position.z=13}}
+collisionCooldown=Math.max(0,collisionCooldown-dt);lastSpawn+=dz;if(lastSpawn>29&&traffic.length<10){makeCar(-165-Math.random()*40);lastSpawn=0}
+for(const p of props){p.position.z+=dz*.78;if(p.position.z>38)p.position.z-=270}
+score+=Math.floor(dz*.12);hud();renderer.render(scene,camera)}
+const clock=new THREE.Clock();
+document.querySelector('#startBtn').onclick=reset;document.querySelector('#again').onclick=reset;document.querySelector('#left').onclick=()=>steer(-1);document.querySelector('#right').onclick=()=>steer(1);
+const brakeBtn=document.querySelector('#brake');brakeBtn.onpointerdown=e=>{e.preventDefault();braking=true};brakeBtn.onpointerup=brakeBtn.onpointercancel=brakeBtn.onpointerleave=()=>braking=false;
+document.querySelector('#pause').onclick=()=>{if(!running)return;paused=!paused;document.querySelector('#pause').textContent=paused?'▶':'Ⅱ'};
+addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))steer(-1);if(['ArrowRight','d','D'].includes(e.key))steer(1);if(e.code==='Space'){e.preventDefault();braking=true}if(e.key.toLowerCase()==='p')document.querySelector('#pause').click()});
+addEventListener('keyup',e=>{if(e.code==='Space')braking=false});addEventListener('blur',()=>braking=false);
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight)});
+for(let i=0;i<5;i++)makeStop(-48-i*46,i+1);for(let i=0;i<5;i++)makeCar(-45-i*31);
+hud();tick();
 })();
 </script>
-
 <script>
-(()=> {
- const installBtn=document.getElementById('installBtn');
- let installPrompt=null;
- const isStandalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
- function showInstall(){installBtn.hidden=isStandalone()||!installPrompt;}
- window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;showInstall();});
- window.addEventListener('appinstalled',()=>{installPrompt=null;installBtn.hidden=true;});
- installBtn.addEventListener('click',async()=>{
-   if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;showInstall();}
-   else {alert('To install BUSSIM: open your browser menu and choose “Install app” or “Add to Home screen”.');}
- });
- if('serviceWorker' in navigator && location.protocol.startsWith('http')){
-   window.addEventListener('load',async()=>{
-     try{
-       const reg=await navigator.serviceWorker.register('./sw.js');
-       reg.update();
-       document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update();});
-       reg.addEventListener('updatefound',()=>{
-         const worker=reg.installing;
-         if(worker)worker.addEventListener('statechange',()=>{
-           if(worker.state==='installed'&&navigator.serviceWorker.controller){
-             worker.postMessage({type:'SKIP_WAITING'});
-           }
-         });
-       });
-       let refreshing=false;
-       navigator.serviceWorker.addEventListener('controllerchange',()=>{
-         if(!refreshing){refreshing=true;location.reload();}
-       });
-     }catch(err){console.warn('BUSSIM offline/update setup:',err);}
-   });
- }
+(()=>{const btn=document.getElementById('installBtn');let promptEvent=null;const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+function refresh(){btn.hidden=standalone()}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptEvent=e;refresh()});
+window.addEventListener('appinstalled',()=>{promptEvent=null;btn.hidden=true});
+btn.addEventListener('click',async()=>{if(promptEvent){promptEvent.prompt();await promptEvent.userChoice;promptEvent=null;refresh()}else{alert('Open your browser menu and choose “Install app” or “Add to Home screen”.')}});refresh();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',async()=>{try{const reg=await navigator.serviceWorker.register('./sw.js');reg.update();document.addEventListener('visibilitychange',()=>{if(!document.hidden)reg.update()});reg.addEventListener('updatefound',()=>{const w=reg.installing;if(w)w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)w.postMessage({type:'SKIP_WAITING'})})});let reloading=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!reloading){reloading=true;location.reload()}})}catch(e){console.warn('BUSSIM service worker:',e)}});
 })();
 </script>
-
 </body></html>

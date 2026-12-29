@@ -80,6 +80,50 @@ for(let i=0;i<9;i++){makeHDB(-17-(i%2)*2,-12-i*27,8,12+(i%3)*3,8,hdbMats[i%4]);m
 // shophouse row for a neighbourhood centre
 function makeShop(z){const g=new THREE.Group();for(let i=0;i<3;i++){const x=i*4.1;box(g,4,5.1,5,mat([0xd5b58e,0xa9b8b2,0xd3a5a0][i]),x,2.55,0);box(g,3.7,1.5,.08,mat(0x35525c),x,1.65,2.54);box(g,4.1,.22,5.2,mat(0x9d4e3f),x,5.15,0);box(g,4.1,.16,5.2,mat(0xe4d6b8),x,.12,0);}g.position.set(-23,0,z);scene.add(g);props.push(g)}
 makeShop(-115);
+// More distinctive Singapore neighbourhood landmarks and building silhouettes.
+const facadeBlue=mat(0x78979a),facadeCream=mat(0xd8c9ad),facadePeach=mat(0xc78e78),facadeGrey=mat(0x899397),roofDark=mat(0x48565a),signGreen=mat(0x176b57),signRed=mat(0x9c3e37),glassBlue=mat(0x31576a,.28);
+function makeLandmark(x,z,type,scale=1){
+ const g=new THREE.Group();const w=type==='mall'?15:type==='school'?13:type==='carpark'?12:type==='mrt'?17:10;const h=type==='mall'?9:type==='school'?7:type==='carpark'?11:type==='mrt'?5:8;const d=type==='mrt'?8:10;
+ const base=type==='school'?facadePeach:type==='mall'?facadeCream:type==='carpark'?facadeGrey:type==='mrt'?facadeBlue:facadeCream;
+ box(g,w,h,d,base,0,h/2,0);
+ if(type==='mall'){
+  box(g,w+.3,.45,d+.2,signRed,0,h-.2,0);box(g,w*.78,1.1,.12,signGreen,0,h-1.2,d/2+.08);
+  for(let x=-w/2+1.2;x<w/2;x+=2.3)box(g,1.6,2.5,.09,glassBlue,x,2,d/2+.07);
+  for(let y=3.8;y<h-1;y+=1.7)for(let x=-w/2+1.1;x<w/2;x+=2.3)box(g,1.6,.72,.08,glassBlue,x,y,d/2+.08);
+  box(g,w+.8,.35,d+.6,roofDark,0,h+.15,0);
+ }else if(type==='school'){
+  box(g,w+.5,.4,d+.4,mat(0x2f6a58),0,h+.1,0);box(g,w*.65,1.1,.12,mat(0xf1d46a),0,h-1.1,d/2+.08);
+  for(let x=-w/2+1.1;x<w/2;x+=1.8)box(g,1.05,.85,.08,glassBlue,x,3,d/2+.07);
+  box(g,7,.12,5,mat(0x3d8aaf),0,.12,d/2+3);
+  for(let x=-3;x<=3;x+=1.5)box(g,.06,.08,4,white,x,.2,d/2+3);
+ }else if(type==='carpark'){
+  for(let y=2;y<h;y+=2.2){box(g,w+.08,.16,.2,roofDark,0,y,d/2+.08);for(let x=-w/2+1;x<w/2;x+=2.2)box(g,1.4,1.05,.08,mat(0x344e5a),x,y-.85,d/2+.09)}
+  box(g,w+.5,.35,d+.5,mat(0xb5b6ae),0,h+.12,0);
+ }else if(type==='mrt'){
+  box(g,w+.6,.3,d+.8,roofDark,0,h+.12,0);box(g,w*.72,1.15,.12,signGreen,0,h-1.1,d/2+.08);
+  for(let x=-w/2+1.4;x<w/2;x+=2.5)box(g,1.65,2.1,.1,glassBlue,x,1.7,d/2+.08);
+  for(let x=-w/2+1;x<w/2;x+=3)box(g,.16,2.6,.16,mat(0x9da6a4),x,1.3,d/2+.3);
+ }else{
+  box(g,w+.5,.35,d+.5,roofDark,0,h+.15,0);
+  for(let y=2;y<h-1;y+=1.7)for(let x=-w/2+1;x<w/2;x+=1.7)box(g,.9,.7,.07,glassBlue,x,y,d/2+.08);
+  for(let x=-w/2+1;x<w/2;x+=2.5)box(g,.18,1.8,.18,mat(0xd5d0c3),x,.9,d/2+.15);
+ }
+ // Air-conditioning compressors, rooftop tanks and facade fins make the blocks less uniform.
+ for(let x=-w/2+1.2;x<w/2-1;x+=3.4){box(g,.72,.48,.55,mat(0x68777a),x,h*.62,d/2+.35);box(g,.56,.08,.06,mat(0x28383e),x,h*.62,d/2+.64)}
+ for(let x=-w/2+1.5;x<w/2-1;x+=3.8)box(g,.12,h*.7,.12,mat(0xddd3c1),x,h*.45,d/2+.13);
+ const roofUnit=new THREE.Mesh(new THREE.CylinderGeometry(.65,.8,.9,6),mat(0x8e9996));roofUnit.position.set(w*.27,h+.65,0);g.add(roofUnit);
+ g.scale.setScalar(scale);g.position.set(x,0,z);scene.add(g);props.push(g);
+}
+makeLandmark(-22,-42,'mall',1);makeLandmark(22,-72,'carpark',1);makeLandmark(-22,-132,'school',1);makeLandmark(22,-162,'mrt',1);makeLandmark(-22,-202,'clinic',.9);makeLandmark(22,-222,'carpark',.9);
+// Hawker centre: open-sided roof, stalls, tables and coloured awnings.
+function makeHawker(z){const g=new THREE.Group();box(g,11,.25,8,mat(0x8b9a93),0,3.8,0);for(let x=-5;x<=5;x+=2.5)box(g,.14,3.7,.14,roofDark,x,1.85,0);for(let i=0;i<4;i++){const x=-4.2+i*2.8;box(g,2.4,1.8,.35,mat([0xb85c48,0x3f7880,0xc59a4c,0x6d8059][i]),x,1.1,3.5);box(g,2.5,.15,.5,mat(0xf0dfc3),x,2.05,3.5);box(g,2.2,.12,.12,signGreen,x,1.4,3.72)}for(let x=-3;x<=3;x+=3){cylinder(g,.07,.07,.8,dark,x,.4,-2,8);box(g,1.2,.12,1.2,mat(0xd8c8a8),x,.85,-2)}g.position.z=z;scene.add(g);props.push(g)}
+makeHawker(-92);makeHawker(-212);
+// Small estate details: covered bicycle racks, letterboxes, bin stations and bollards.
+function makeStreetFurniture(z){const g=new THREE.Group();for(let i=0;i<4;i++){cylinder(g,.055,.055,.9,mat(0x687b7d),-12+i*.7,.45,0,8);const ring=new THREE.Mesh(new THREE.TorusGeometry(.28,.045,5,8),mat(0x687b7d));ring.position.set(-12+i*.7,.65,0);g.add(ring)}box(g,1.2,1.4,.65,mat(0x39766d),-9, .7,1);for(let i=0;i<5;i++)box(g,.13,.18,.05,mat(0xd9d4c6),-9.45+i*.22,.9,1.34);for(let x of [10.5,11.5]){cylinder(g,.22,.25,.9,mat(0x267c61),x,.45,1,8);box(g,.38,.12,.38,mat(0xd7d2c5),x,.92,1)}g.position.z=z;scene.add(g);props.push(g)}
+for(let z=-28;z>-245;z-=54)makeStreetFurniture(z);
+// A more substantial low-poly bus stop pole and tactile pavement pads.
+function addStopSideDetails(z){const g=new THREE.Group();box(g,3.6,.08,1.15,mat(0x3c8a79),8.2,.08,2.9);for(let i=0;i<6;i++)box(g,.35,.025,.55,mat(0xe4d9ad),6.8+i*.55,.14,2.9);cylinder(g,.07,.07,2.5,dark,6.25,1.25,-2,8);box(g,.8,.55,.08,mat(0x1c7669),6.25,2.2,-2);box(g,.62,.32,.05,mat(0xe5e2cf),6.25,2.2,-1.94);g.scale.x=-1;g.position.z=z;scene.add(g);props.push(g)}
+for(let z=-48;z>-600;z-=46)addStopSideDetails(z);
 // traffic lights and overhead pedestrian bridge
 function makeSignal(z){const g=new THREE.Group();box(g,.16,5,.16,dark,0,2.5,0);box(g,1.15,2.5,.45,dark,.3,4,0);for(let i=0;i<3;i++){const bulb=new THREE.Mesh(new THREE.SphereGeometry(.22,10,8),mat([0xe14d46,0xe7b94b,0x46bd76][i]));bulb.position.set(.3,4.8-i*.75,.26);g.add(bulb)}g.position.set(-6.8,0,z);scene.add(g);props.push(g)}
 makeSignal(-80);

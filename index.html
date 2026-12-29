@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BUSSIM — City Route Runner</title>
+<style>
+:root{color-scheme:dark;--cyan:#55e6ff;--ink:#08111e}*{box-sizing:border-box}body{margin:0;background:#07101c;color:#eef8ff;font:15px system-ui,Segoe UI,sans-serif;overflow:hidden}canvas{display:block;width:100vw;height:100vh}.hud{position:fixed;inset:0;pointer-events:none}.top{display:flex;justify-content:space-between;align-items:flex-start;padding:18px;gap:12px}.brand,.stat,.navbox,.panel{background:#081827d9;border:1px solid #5ee5ff44;border-radius:14px;box-shadow:0 8px 30px #0006;backdrop-filter:blur(10px)}.brand{padding:10px 15px;font-weight:900;letter-spacing:2px}.brand span{color:var(--cyan)}.stats{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.stat{padding:9px 13px;min-width:90px}.stat small{display:block;color:#8ba8bb;font-size:10px;letter-spacing:1px}.stat b{font-size:19px}.navbox{position:absolute;top:86px;left:18px;padding:12px 16px;max-width:260px}.navbox strong{color:var(--cyan)}.navbox small{display:block;color:#9ab2c4;margin-top:3px}.arrow{font-size:28px;color:var(--cyan);display:inline-block;margin-right:8px}.controls{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}.button{border:1px solid #72eaff66;background:#0b2638eF;color:#f2fbff;border-radius:14px;padding:13px 19px;font-weight:800;font-size:14px;min-width:76px;box-shadow:0 5px 18px #0005;touch-action:manipulation}.button:active{transform:scale(.96);background:#15506a}.button.primary{background:#0d6076}.side{position:absolute;right:18px;bottom:18px;display:flex;gap:8px;pointer-events:auto}.overlay{position:fixed;inset:0;background:linear-gradient(#06111dcc,#06111de8);display:grid;place-items:center;padding:20px}.panel{max-width:480px;width:100%;padding:28px;text-align:center;pointer-events:auto}.panel h1{font-size:34px;letter-spacing:3px;margin:0 0 8px}.panel h1 span{color:var(--cyan)}.panel p{color:#a9c0d1;line-height:1.55}.panel .button{margin-top:12px}.hint{font-size:12px;color:#7894a7;margin-top:15px}.hidden{display:none}@media(max-width:600px){.top{padding:10px}.brand{font-size:12px}.stat{min-width:66px;padding:7px}.stat b{font-size:15px}.navbox{top:72px;left:10px}.controls{bottom:12px;gap:6px}.button{min-width:62px;padding:12px 13px}.side{right:10px;bottom:76px}}
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div class="hud" id="hud">
+ <div class="top"><div class="brand">BUS<span>SIM</span> / CITY ROUTE</div><div class="stats">
+  <div class="stat"><small>DISTANCE</small><b id="distance">0 m</b></div><div class="stat"><small>STOPS</small><b id="stops">0 / 5</b></div><div class="stat"><small>SCORE</small><b id="score">0</b></div>
+ </div></div>
+ <div class="navbox"><span class="arrow" id="arrow">↑</span><strong id="nav">Follow the route</strong><small id="subnav">Stay on the road and reach the next stop.</small></div>
+ <div class="controls"><button class="button" id="left">◀ LEFT</button><button class="button" id="brake">BRAKE</button><button class="button" id="right">RIGHT ▶</button></div>
+ <div class="side"><button class="button" id="pause">Ⅱ</button><button class="button" id="sound">♪ ON</button></div>
+</div>
+<div class="overlay" id="start"><div class="panel"><h1>BUS<span>SIM</span></h1><p>Drive through the city, follow the navigation arrows and stop at all five bus stations. Change lanes to avoid traffic.</p><button class="button primary" id="startBtn">START ROUTE</button><div class="hint">Keyboard: ← → or A / D to steer · SPACE to brake · P to pause</div></div></div>
+<div class="overlay hidden" id="finish"><div class="panel"><h1>ROUTE <span>COMPLETE</span></h1><p id="result">You completed the route.</p><button class="button primary" id="again">DRIVE AGAIN</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script>
+(()=>{'use strict';
+const canvas=document.querySelector('#game'),scene=new THREE.Scene();scene.background=new THREE.Color(0x9bc8df);scene.fog=new THREE.Fog(0x9bc8df,45,175);
+const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,.1,240);camera.position.set(0,7,13);
+const renderer=new THREE.WebGLRenderer({canvas,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.7));renderer.setSize(innerWidth,innerHeight);renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+scene.add(new THREE.HemisphereLight(0xe5f6ff,0x53634d,2));const sun=new THREE.DirectionalLight(0xfff0d4,2.3);sun.position.set(-12,25,8);sun.castShadow=true;sun.shadow.mapSize.set(1024,1024);scene.add(sun);
+const mat=(c,r=.8)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
+const roadMat=mat(0x303943),lineMat=mat(0xe5e8df),grassMat=mat(0x4e8b58),yellow=mat(0xffc928,.48),glass=mat(0x173d54,.3),rubber=mat(0x111820),white=mat(0xf1f3ed),red=mat(0xe34b3d),blue=mat(0x3988b8),dark=mat(0x1b2630);
+function cube(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+cube(scene,220,.3,260,grassMat,0,-.3,-80);cube(scene,12,.12,250,roadMat,0,-.08,-80);
+for(let x of [-4,4])for(let z=30;z>-205;z-=12)cube(scene,.12,.025,5,lineMat,x,.01,z);
+for(let side of [-1,1]){cube(scene,1,.15,250,mat(0x777f82),side*6.55,-.02,-80);for(let z=25;z>-210;z-=10){const h=5+Math.random()*13,w=4+Math.random()*5;const b=cube(scene,w,h,w+1,mat([0x9caeb6,0xc5b9a4,0x829aa7,0xb4a7a0][Math.floor(Math.random()*4)]),side*(11+Math.random()*8),h/2-0.1,z);b.userData.baseZ=z;}}
+const bus=new THREE.Group();scene.add(bus);cube(bus,2.45,1.65,5.3,yellow,0,1.25,0);cube(bus,2.3,.72,2.9,glass,0,2.38,-.45);cube(bus,2.25,.55,.18,white,0,1.45,-2.72);cube(bus,2.3,.25,.2,dark,0,.55,-2.72);cube(bus,.45,.3,.12,white,-.78,1.65,-2.83);cube(bus,.45,.3,.12,white,.78,1.65,-2.83);cube(bus,1.9,.65,.08,glass,0,2.35,2.7);for(let x of [-1.28,1.28])for(let z of [-1.7,1.7]){const wheel=new THREE.Mesh(new THREE.CylinderGeometry(.48,.48,.25,16),rubber);wheel.rotation.z=Math.PI/2;wheel.position.set(x,.62,z);bus.add(wheel);}bus.position.set(0,0,5);
+const lanes=[-4,0,4];let lane=1,targetX=0,velocity=0,travel=0,score=0,served=0,paused=false,running=false,soundOn=true,stops=[],traffic=[],lastSpawn=0,stationIndex=0,braking=false;
+function makeCar(z){const g=new THREE.Group(),colors=[red,blue,white,mat(0x282d38)];cube(g,1.9,1.05,3.3,colors[Math.floor(Math.random()*colors.length)],0,.8,0);cube(g,1.65,.55,1.6,glass,0,1.48,-.2);for(let x of [-1,1])for(let zz of [-1.05,1.05]){const w=new THREE.Mesh(new THREE.CylinderGeometry(.32,.32,.18,12),rubber);w.rotation.z=Math.PI/2;w.position.set(x,.42,zz);g.add(w);}g.position.set(lanes[Math.floor(Math.random()*3)],0,z);scene.add(g);traffic.push(g);}
+function makeStop(z,n){const g=new THREE.Group();cube(g,2.5,.15,2.2,mat(0x777f87),-7,.05,0);cube(g,.12,2,.12,dark,-8.1,1,0);cube(g,1.3,.85,.12,blue,-8.1,2,0);cube(g,.7,.35,.08,white,-8.1,2,.08);const sign=cube(g,.6,.5,.08,yellow,-8.1,2.7,0);g.position.z=z;g.userData={served:false,n};scene.add(g);stops.push(g);}
+for(let i=0;i<5;i++)makeStop(-48-i*43,i+1);
+function steer(d){if(!running||paused)return;lane=Math.max(0,Math.min(2,lane+d));targetX=lanes[lane];}
+function reset(){for(const a of [...traffic,...stops])scene.remove(a);traffic=[];stops=[];for(let i=0;i<5;i++)makeStop(-48-i*43);lane=1;targetX=0;velocity=0;travel=0;score=0;served=0;stationIndex=0;lastSpawn=0;paused=false;running=true;bus.position.x=0;document.querySelector('#finish').classList.add('hidden');document.querySelector('#start').classList.add('hidden');document.querySelector('#pause').textContent='Ⅱ';}
+function updateHud(){document.querySelector('#distance').textContent=Math.floor(travel)+' m';document.querySelector('#stops').textContent=served+' / 5';document.querySelector('#score').textContent=score;const next=stops.find(s=>!s.userData.served);if(next){const gap=Math.max(0,Math.round((5-next.position.z)*2));document.querySelector('#nav').textContent='Bus stop '+next.userData.n;document.querySelector('#subnav').textContent=gap>8?'Stop ahead · '+gap+' m':'Brake and stop at the station';document.querySelector('#arrow').textContent='↑';}}
+function end(){running=false;document.querySelector('#result').textContent='All 5 stations served · '+Math.floor(travel)+' m travelled · Score '+score+'.';document.querySelector('#finish').classList.remove('hidden');}
+function tick(){requestAnimationFrame(tick);if(!running||paused){renderer.render(scene,camera);return;}velocity=THREE.MathUtils.lerp(velocity,braking?0:17,.035);const dz=velocity*.016;travel+=dz;bus.position.x=THREE.MathUtils.lerp(bus.position.x,targetX,.12);bus.position.z=5+Math.sin(travel*.025)*.05;camera.position.x=THREE.MathUtils.lerp(camera.position.x,bus.position.x*.35,.04);camera.lookAt(bus.position.x*.25,1,-8);
+for(const s of stops){s.position.z+=dz;if(!s.userData.served&&Math.abs(s.position.z-5)<1.2){if(braking&&velocity<4){s.userData.served=true;served++;score+=500; s.visible=false;if(served===5){updateHud();end();}}else if(s.position.z>7){s.userData.served=true;s.visible=false;score=Math.max(0,score-100);}}}
+for(const t of traffic){t.position.z+=dz;if(t.position.z>10){t.position.z=-145-Math.random()*40;t.position.x=lanes[Math.floor(Math.random()*3)];}if(Math.abs(t.position.z-5)<2.2&&Math.abs(t.position.x-bus.position.x)<2){score=Math.max(0,score-1);t.position.z=9;}}
+lastSpawn+=dz;if(lastSpawn>24&&traffic.length<9){makeCar(-155-Math.random()*30);lastSpawn=0;}
+for(const b of scene.children){if(b.userData.baseZ!==undefined){b.position.z=b.userData.baseZ+((travel*.6)%220);if(b.position.z>30)b.position.z-=220;}}
+score+=Math.floor(dz*.2);updateHud();renderer.render(scene,camera);}
+document.querySelector('#startBtn').onclick=reset;document.querySelector('#again').onclick=reset;document.querySelector('#left').onclick=()=>steer(-1);document.querySelector('#right').onclick=()=>steer(1);document.querySelector('#brake').onpointerdown=()=>braking=true;document.querySelector('#brake').onpointerup=document.querySelector('#brake').onpointercancel=()=>braking=false;
+document.querySelector('#pause').onclick=()=>{if(!running)return;paused=!paused;document.querySelector('#pause').textContent=paused?'▶':'Ⅱ';};document.querySelector('#sound').onclick=()=>{soundOn=!soundOn;document.querySelector('#sound').textContent=soundOn?'♪ ON':'♪ OFF';};
+addEventListener('keydown',e=>{if(['ArrowLeft','a','A'].includes(e.key))steer(-1);if(['ArrowRight','d','D'].includes(e.key))steer(1);if(e.code==='Space'){e.preventDefault();braking=true;}if(e.key.toLowerCase()==='p')document.querySelector('#pause').click();});addEventListener('keyup',e=>{if(e.code==='Space')braking=false;});
+addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);});
+updateHud();tick();
+})();
+</script>
+</body></html>

@@ -31,7 +31,7 @@
 
 ## Gameplay
 
-- Drive the extended route and serve all 12 bus stops.
+- Drive the extended route and serve all 12 bus stops, now spaced farther apart for a less rushed service.
 - Toggle **AUTO STOP** in the main menu. When enabled, BUSSIM automatically brakes at each stop, pauses for a short boarding dwell, then continues the route.
 - Bus-stop shelters and passenger figures are placed beside the left kerb, outside the driving lanes.
 - Begin in the left lane, pull alongside each left-side bus stop and brake to a complete stop.
@@ -40,7 +40,8 @@
 - Speed, distance, stops served and score are displayed on the HUD.
 - Keyboard and mobile touch controls.
 - Pause and restart support.
-- A dedicated main menu with a new-service button and auto-stop setting.
+- A redesigned main menu with a service overview, route information, driving-assist settings and a quick controls guide.
+- A pause screen with resume and return-to-main-menu options.
 
 ## Controls
 
@@ -48,7 +49,7 @@
 |---|---|
 | Left / Right arrows or A / D | Change lanes |
 | Hold Space | Manual brake (works with auto-stop off too) |
-| P | Pause / resume |
+| P | Pause / resume |\n| V | Switch driver POV / chase camera |\n| Q / E | Choose left / right at a junction |\n| MENU button | Open pause menu |
 | On-screen buttons | Mobile steering and braking |
 
 ## Install BUSSIM

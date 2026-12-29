@@ -49,7 +49,10 @@
 |---|---|
 | Left / Right arrows or A / D | Change lanes |
 | Hold Space | Manual brake (works with auto-stop off too) |
-| P | Pause / resume |\n| V | Switch driver POV / chase camera |\n| Q / E | Choose left / right at a junction |\n| MENU button | Open pause menu |
+| P | Pause / resume |
+| V | Switch driver POV / chase camera |
+| Q / E | Choose left / right at a junction |
+| MENU button | Open pause menu |
 | On-screen buttons | Mobile steering and braking |
 
 ## Install BUSSIM

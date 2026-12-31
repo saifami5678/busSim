@@ -70,9 +70,9 @@ const mat=(c,r=.82)=>new THREE.MeshStandardMaterial({color:c,roughness:r});
 const asphalt=mat(0x343b40),white=mat(0xf1eee1),yellowLine=mat(0xe4c44c),grass=mat(0x56865a),kerb=mat(0xb6b6a9),dark=mat(0x17232b),glass=mat(0x1b4356,.3),rubber=mat(0x101418),busRed=mat(0xb52235,.5),busWhite=mat(0xf2eee4,.55),busYellow=mat(0xf2c94c,.55),leaf=mat(0x27734d),trunk=mat(0x765238),window=mat(0x45616d,.45);
 function box(parent,w,h,d,m,x,y,z){const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function cylinder(parent,r1,r2,h,m,x,y,z,segments=10){const o=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,segments),m);o.position.set(x,y,z);o.castShadow=true;parent.add(o);return o}
-box(scene,250,.3,300,grass,0,-.35,-95);box(scene,13,.16,280,asphalt,0,-.12,-90);
+const groundSurface=box(scene,250,.3,1600,grass,0,-.35,-600);box(scene,13,.16,1500,asphalt,0,-.12,-600);
 // kerbs, footpaths and Singapore-style yellow edge markings
-for(const side of [-1,1]){box(scene,1.1,.18,280,kerb,side*7.05,-.03,-90);box(scene,.09,.025,280,yellowLine,side*6.52,.02,-90);box(scene,5,.12,280,mat(0xc6c2b7),side*9.9,-.08,-90);}
+for(const side of [-1,1]){box(scene,1.1,.18,1500,kerb,side*7.05,-.03,-600);box(scene,.09,.025,1500,yellowLine,side*6.52,.02,-600);box(scene,5,.12,1500,mat(0xc6c2b7),side*9.9,-.08,-600);}
 const props=[],buildingProps=[],layoutDecor=[];let selectedMap='estate';
 for(let x of [-2,2])for(let z=26;z>-250;z-=12){const mark=box(scene,.13,.025,5.6,white,x,.015,z);props.push(mark)}
 // Repeating dashed shoulder and bus-lane markings scroll with the street.
@@ -173,27 +173,27 @@ const mapConfigs={
  waterfront:{name:'Marina Waterfront',sky:0x9fcbd0,fog:0x9fcbd0,ground:0x527e72,offset:7,zShift:11,tall:1.08},
  downtown:{name:'Downtown Core',sky:0x9bb8c6,fog:0x9bb8c6,ground:0x666f69,offset:3,zShift:-9,tall:1.38}
 };
-function clearLayoutDecor(){for(const g of layoutDecor)scene.remove(g);layoutDecor.length=0}
+function clearLayoutDecor(){for(const g of layoutDecor){scene.remove(g);const i=props.indexOf(g);if(i>=0)props.splice(i,1)}layoutDecor.length=0}
 function addLayoutDecor(map){
  clearLayoutDecor();
  const cfg=mapConfigs[map];
  buildingProps.forEach((g,i)=>{const side=Math.sign(g.userData.baseX||0);g.position.x=g.userData.baseX+side*cfg.offset;g.position.z=g.userData.baseZ+((i%3)-1)*cfg.zShift;g.scale.y=cfg.tall;});
  const ground=map==='waterfront'?mat(0x3e91a0):map==='downtown'?mat(0x727d82):mat(0x56865a);
  if(map==='waterfront'){
-  const sea=box(scene,13,.22,280,mat(0x247d91,.34),-23,-.19,-90);layoutDecor.push(sea);
-  const quay=box(scene,2,.28,280,mat(0xb7b5a8),-15.5,-.02,-90);layoutDecor.push(quay);
-  for(let z=20;z>-245;z-=18){const rail=new THREE.Group();box(rail,.12,1.1,15,dark,0,.55,0);for(let zz=-7;zz<=7;zz+=2.3)box(rail,.1,.95,.1,white,0,.5,zz);rail.position.set(-15.1,0,z);scene.add(rail);layoutDecor.push(rail);
-   const tower=new THREE.Group();const height=15+(Math.floor(Math.abs(z)/18)%4)*4;box(tower,7,height,7,mat(0x8daeb4),0,height/2,0);for(let y=2;y<height-1;y+=2)for(let x=-2.5;x<=2.5;x+=1.7)box(tower,.9,.8,.08,glassBlue,x,y,3.55);box(tower,7.4,.25,7.4,roofDark,0,height+.1,0);tower.position.set(-20.5,0,z-5);scene.add(tower);layoutDecor.push(tower);
+  const sea=box(scene,13,.22,280,mat(0x247d91,.34),-23,-.19,-90);layoutDecor.push(sea);props.push(sea);
+  const quay=box(scene,2,.28,280,mat(0xb7b5a8),-15.5,-.02,-90);layoutDecor.push(quay);props.push(quay);
+  for(let z=20;z>-245;z-=18){const rail=new THREE.Group();box(rail,.12,1.1,15,dark,0,.55,0);for(let zz=-7;zz<=7;zz+=2.3)box(rail,.1,.95,.1,white,0,.5,zz);rail.position.set(-15.1,0,z);scene.add(rail);layoutDecor.push(rail);props.push(rail);
+   const tower=new THREE.Group();const height=15+(Math.floor(Math.abs(z)/18)%4)*4;box(tower,7,height,7,mat(0x8daeb4),0,height/2,0);for(let y=2;y<height-1;y+=2)for(let x=-2.5;x<=2.5;x+=1.7)box(tower,.9,.8,.08,glassBlue,x,y,3.55);box(tower,7.4,.25,7.4,roofDark,0,height+.1,0);tower.position.set(-20.5,0,z-5);scene.add(tower);layoutDecor.push(tower);props.push(tower);
   }
  }else if(map==='downtown'){
-  for(let z=18;z>-245;z-=25){const plaza=new THREE.Group();box(plaza,10,.12,15,mat(0x9a9e99),0,0,0);for(let x=-4;x<=4;x+=2)box(plaza,.12,.1,14,white,x,.08,0);plaza.position.set(-20,0,z);scene.add(plaza);layoutDecor.push(plaza);
+  for(let z=18;z>-245;z-=25){const plaza=new THREE.Group();box(plaza,10,.12,15,mat(0x9a9e99),0,0,0);for(let x=-4;x<=4;x+=2)box(plaza,.12,.1,14,white,x,.08,0);plaza.position.set(-20,0,z);scene.add(plaza);layoutDecor.push(plaza);props.push(plaza);
    const tower=new THREE.Group();const height=23+(Math.floor(Math.abs(z)/25)%4)*7;box(tower,9,height,8,mat([0x718d99,0x9b9b91,0x657c89,0xb1a99b][Math.floor(Math.abs(z)/25)%4]),0,height/2,0);for(let y=2;y<height-1;y+=2.1)for(let x=-3.5;x<=3.5;x+=1.8)box(tower,1.1,.95,.08,glassBlue,x,y,4.05);box(tower,9.4,.3,8.4,roofDark,0,height+.15,0);tower.position.set(20.5,0,z-7);scene.add(tower);layoutDecor.push(tower);
   }
  }
  document.querySelector('.route-pill').innerHTML='MAP <b>'+cfg.name.toUpperCase()+'</b> · LEFT-HAND TRAFFIC';
  document.querySelector('.service-card h2').textContent=cfg.name;
 }
-function applyMap(map){selectedMap=map;const cfg=mapConfigs[map]||mapConfigs.estate;scene.background.setHex(cfg.sky);scene.fog.color.setHex(cfg.fog);scene.fog.near=map==='downtown'?55:70;scene.fog.far=map==='downtown'?185:220;addLayoutDecor(map);document.querySelector('#mapSelect').value=map;}
+function applyMap(map){selectedMap=map;const cfg=mapConfigs[map]||mapConfigs.estate;groundSurface.material.color.setHex(cfg.ground);scene.background.setHex(cfg.sky);scene.fog.color.setHex(cfg.fog);scene.fog.near=map==='downtown'?55:70;scene.fog.far=map==='downtown'?185:220;addLayoutDecor(map);document.querySelector('#mapSelect').value=map;}
 
 function makeJunction(z){const g=new THREE.Group();box(g,46,.12,10,asphalt,0,-.015,0);for(let x=-21;x<=21;x+=4)box(g,2.2,.035,.18,white,x,.07,0);for(let i=0;i<7;i++)box(g,1.15,.04,4,white,-4.5+i*1.5,.08,-5.7);for(let side of [-1,1]){box(g,2,.15,10,kerb,side*23,.02,0);box(g,.14,.03,9,yellowLine,side*21.8,.11,0)}g.position.z=z;scene.add(g);props.push(g);junctionGroups.push(g)}
 [-100,-200,-300,-400].forEach(makeJunction);

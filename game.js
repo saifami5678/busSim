@@ -16,7 +16,8 @@ const MAPS = {
 const STOP_NAMES=['Tampines West','Our Tampines Hub','Tampines Avenue 5','Greenview Estate','Tampines Primary','Central Market','Tampines North','Sun Plaza Park','Eastlink Mall','Tampines Street 41','Town Centre','Tampines Interchange'];
 const STOP_GAP=340, FIRST_STOP=300, ROUTE_LENGTH=4550, ROUTE_REPEAT=1850, LANES=[-9,-5,-1];
 let selectedMap='estate',state='menu',renderer,scene,camera,bus,cockpit,wheelMeshes=[];
-let sceneryRoot,trafficRoot,stopRoot,intersectionRoot,roadMaterial,groundMaterial,roadDashMesh;const scrollRoadGroups=[];
+let sceneryRoot,trafficRoot,stopRoot,intersectionRoot,roadMaterial,groundMaterial,roadDashMesh;
+let rainField=null,rainGeometry=null,rainPositions=null,sunLight=null,weatherType='clear',rainCount=0;const scrollRoadGroups=[];
 let scenery=[],traffic=[],stops=[],intersections=[],clouds=[];
 let speed=0,travel=0,score=0,passengers=0,served=0,missed=0,collisions=0,combo=1;
 let autoStop=true,driverCamera=false,soundOn=true,toastUntil=0,signalPenaltyCooldown=0,stopDwell=0;
@@ -97,6 +98,21 @@ function makeTree(side,z,palm=false){
 function makeLamp(side,z){
  const g=new THREE.Group();cyl(g,.08,.11,5.5,M.steel,0,2.75,0,8);cube(g,1.55,.09,.1,M.steel,side*.65,5.4,0);const bulb=sphere(g,.18,new THREE.MeshStandardMaterial({color:0xffe5a4,emissive:0xffd56a,emissiveIntensity:.65}),side*1.35,5.3,0,8);g.position.set(side*14.7,0,z);g.userData.baseZ=z;g.userData.recycle=ROUTE_REPEAT;return g;
 }
+function makeStreetFurniture(side,z,index){
+ const g=new THREE.Group();
+ if(index%3===0){
+   cube(g,2.1,.18,.62,M.steel,0,.58,0);
+   for(const x of [-.82,.82]){cube(g,.12,.55,.12,M.dark,x,.28,0);cube(g,.12,.55,.12,M.dark,x,.28,.46);}
+   cube(g,2.05,.12,.12,M.concrete,0,1.02,-.22);
+ }else if(index%3===1){
+   cube(g,.58,.82,.55,material(0x526b68,.88),0,.48,0);
+   cube(g,.64,.12,.61,M.dark,0,.94,0);
+   cube(g,.28,.08,.28,M.yellow,0,1.04,0);
+ }else{
+   for(let n=0;n<4;n++)cyl(g,.08,.11,.72,n%2?M.yellow:M.steel,-.75+n*.5,.36,0,8);
+ }
+ g.position.set(side*18.45,0,z);g.userData.baseZ=z;g.userData.recycle=ROUTE_REPEAT;return g;
+}
 function makeBridge(z){
  const g=new THREE.Group();cube(g,33,.55,2.2,material(0xb2b8b2),0,7.2,0);cube(g,33,.12,.18,M.steel,0,7.55,-.95);cube(g,33,.12,.18,M.steel,0,7.55,.95);
  for(let x=-15.8;x<=15.8;x+=2.3){cube(g,.12,1.05,.12,M.steel,x,6.85,-.95);cube(g,.12,1.05,.12,M.steel,x,6.85,.95);}
@@ -109,6 +125,7 @@ function buildCity(theme){
  for(let i=0;i<28;i++){for(const side of [-1,1]){const z=-55-i*67;const b=makeBuilding(side,z,i+(side===1?2:0),theme);sceneryRoot.add(b);scenery.push(b);}}
  for(let i=0;i<38;i++){for(const side of [-1,1]){const z=15-i*49;const tree=makeTree(side,z,(i+ (side>0?1:0))%4===0);sceneryRoot.add(tree);scenery.push(tree);}}
  for(let i=0;i<30;i++){for(const side of [-1,1]){const l=makeLamp(side,5-i*64);sceneryRoot.add(l);scenery.push(l);}}
+ for(let i=0;i<24;i++){for(const side of [-1,1]){const detail=makeStreetFurniture(side,12-i*77,i+(side>0?1:0));sceneryRoot.add(detail);scenery.push(detail);}}
  for(const z of [-850,-1900,-2950,-4050]){const bridge=makeBridge(z);sceneryRoot.add(bridge);scenery.push(bridge);}
  // District-specific waterfront and city details.
  if(theme==='waterfront'){
@@ -200,6 +217,37 @@ function Audio(){
  this.horn=()=>{if(!this.enabled||!audioCtx)return;for(const f of [310,390]){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='square';osc.frequency.value=f;gain.gain.setValueAtTime(.055,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.43);}};
 }
 const audio=new Audio();
+function createRainField(){
+ const mobile=matchMedia('(max-width: 760px)').matches||/Android|iPhone|iPad/i.test(navigator.userAgent);
+ rainCount=mobile?650:1450;rainPositions=new Float32Array(rainCount*3);
+ for(let i=0;i<rainCount;i++){
+   rainPositions[i*3]=rand(-24,24);rainPositions[i*3+1]=rand(1,27);rainPositions[i*3+2]=rand(-58,24);
+ }
+ rainGeometry=new THREE.BufferGeometry();rainGeometry.setAttribute('position',new THREE.BufferAttribute(rainPositions,3));
+ const rainMaterial=new THREE.PointsMaterial({color:0xc7e3ee,size:mobile?.12:.16,transparent:true,opacity:.48,depthWrite:false});
+ rainField=new THREE.Points(rainGeometry,rainMaterial);rainField.frustumCulled=false;rainField.visible=false;scene.add(rainField);
+}
+function chooseWeather(){
+ const roll=Math.random();weatherType=roll<.55?'clear':roll<.79?'cloudy':'rain';
+ const cfg=MAPS[selectedMap],isRain=weatherType==='rain',isCloud=weatherType==='cloudy';
+ scene.background.setHex(isRain?0x70848e:isCloud?0x879aa2:cfg.sky);
+ scene.fog.color.setHex(isRain?0x70848e:isCloud?0x879aa2:cfg.fog);
+ scene.fog.near=isRain?55:isCloud?75:105;scene.fog.far=isRain?260:isCloud?330:390;
+ if(sunLight){sunLight.intensity=isRain?.72:isCloud?1.25:2.15;sunLight.color.setHex(isRain?0xc9d9e0:isCloud?0xe1e9e7:0xffe8c4);}
+ if(roadMaterial){roadMaterial.roughness=isRain?.5:.96;roadMaterial.metalness=isRain?.12:0;roadMaterial.color.setHex(isRain?0xb8c6cb:0xffffff);}
+ if(rainField)rainField.visible=isRain;
+ $('weatherName').textContent=isRain?'LIGHT RAIN':isCloud?'OVERCAST':'TROPICAL SUN';
+ $('weatherIcon').textContent=isRain?'☂':isCloud?'☁':'☀';
+}
+function updateWeather(dt){
+ if(!rainField||weatherType!=='rain')return;
+ rainField.position.set(camera.position.x,0,camera.position.z);
+ for(let i=0;i<rainCount;i++){
+   const k=i*3;rainPositions[k+1]-=19*dt;rainPositions[k]+=0.8*dt;
+   if(rainPositions[k+1]<0){rainPositions[k]=rand(-24,24);rainPositions[k+1]=rand(12,27);rainPositions[k+2]=rand(-58,24);}
+ }
+ rainGeometry.attributes.position.needsUpdate=true;
+}
 function initRenderer(){
  scene=new THREE.Scene();scene.background=new THREE.Color(MAPS[selectedMap].sky);scene.fog=new THREE.Fog(MAPS[selectedMap].fog,105,390);
  camera=new THREE.PerspectiveCamera(64,innerWidth/innerHeight,.1,600);camera.position.set(-9,8.2,31);
@@ -209,9 +257,9 @@ function initRenderer(){
  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
  scene.add(new THREE.HemisphereLight(0xe2f5ff,0x52604b,1.65));
- const sun=new THREE.DirectionalLight(0xffe8c4,2.15);sun.position.set(-35,48,20);sun.castShadow=true;sun.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);sun.shadow.camera.left=-42;sun.shadow.camera.right=42;sun.shadow.camera.top=55;sun.shadow.camera.bottom=-55;sun.shadow.camera.near=1;sun.shadow.camera.far=150;sun.shadow.bias=-.00025;scene.add(sun);
+ sunLight=new THREE.DirectionalLight(0xffe8c4,2.15);sunLight.position.set(-35,48,20);sunLight.castShadow=true;sunLight.shadow.mapSize.set(mobile?512:1024,mobile?512:1024);sunLight.shadow.camera.left=-42;sunLight.shadow.camera.right=42;sunLight.shadow.camera.top=55;sunLight.shadow.camera.bottom=-55;sunLight.shadow.camera.near=1;sunLight.shadow.camera.far=150;sunLight.shadow.bias=-.00025;scene.add(sunLight);
  const skyGlow=new THREE.Mesh(new THREE.SphereGeometry(6,16,12),new THREE.MeshBasicMaterial({color:0xffe9ad}));skyGlow.position.set(-65,70,-360);scene.add(skyGlow);
- sceneryRoot=new THREE.Group();trafficRoot=new THREE.Group();stopRoot=new THREE.Group();intersectionRoot=new THREE.Group();scene.add(sceneryRoot,trafficRoot,stopRoot,intersectionRoot);
+ sceneryRoot=new THREE.Group();trafficRoot=new THREE.Group();stopRoot=new THREE.Group();intersectionRoot=new THREE.Group();scene.add(sceneryRoot,trafficRoot,stopRoot,intersectionRoot);createRainField();
 }
 function buildWorld(theme){
  selectedMap=theme;const cfg=MAPS[theme];scene.background.setHex(cfg.sky);scene.fog.color.setHex(cfg.fog);groundMaterial.color.setHex(cfg.ground);
@@ -370,7 +418,7 @@ function updateGame(dt){
  const pitchTarget=input.brake||autoBraking?-.022:input.throttle?.009:0;bus.rotation.x=THREE.MathUtils.damp(bus.rotation.x,pitchTarget,3.2,dt);
  for(const wheel of wheelMeshes){wheel.rotation.x+=speed*dt*1.55;if(wheel.userData.front)wheel.rotation.y=steer*.42;}
  const braking=input.brake||autoBraking;for(const light of bus.userData.brakeLights||[])light.material.emissiveIntensity=braking?1.65:.24;
- updateScenery(dz);
+ updateScenery(dz);updateWeather(dt);
  if(roadDashMesh){roadDashMesh.position.z+=dz;if(roadDashMesh.position.z>16)roadDashMesh.position.z-=16;}
  for(const item of scrollRoadGroups){item.group.position.z+=dz;if(item.group.position.z>item.wrap)item.group.position.z-=item.wrap;}
  if(roadMaterial.map)roadMaterial.map.offset.y=(roadMaterial.map.offset.y+dz/5450)%1;
@@ -398,7 +446,7 @@ function updateCamera(dt){
 function toggleCamera(){driverCamera=!driverCamera;$('cameraBtn').querySelector('b').textContent=driverCamera?'DRIVER':'CHASE';toast('CAMERA CHANGED',driverCamera?'Driver-seat view':'Third-person chase view',1.6);}
 function startGame(){
  audio.start();state='drive';$('menuScreen').classList.add('hidden');$('pauseScreen').classList.add('hidden');$('endScreen').classList.add('hidden');$('helpScreen').classList.add('hidden');$('gameHUD').classList.remove('hidden');
- resetRun();toast('WELCOME ABOARD','12 stations · keep left · enjoy your shift.',3);
+ resetRun();chooseWeather();toast('WELCOME ABOARD','12 stations · keep left · enjoy your shift.',3);
 }
 function pauseGame(){if(state!=='drive')return;state='paused';$('pauseScreen').classList.remove('hidden');input.throttle=false;input.brake=false;audio.update(0,false);}
 function resumeGame(){if(state!=='paused')return;state='drive';$('pauseScreen').classList.add('hidden');}

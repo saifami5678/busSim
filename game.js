@@ -161,10 +161,18 @@ function makeVehicle(kind,direction,lane,z){
  if(isTaxi){cube(g,.78,.16,.48,M.busYellow,0,h+cabH+.32,0);cube(g,.32,.07,.15,M.dark,0,h+cabH+.42,0);}
  if(isBus){cube(g,w*.92,.18,.16,M.busRed,0,h+.36,d*.42);for(let z=-2.1;z<=2.1;z+=1.3)cube(g,.055,.62,.11,M.glass,w*.51,h+.25,z);}
  for(const side of [-1,1])for(const zWheel of [-d*.34,d*.34]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(isBus?.42:.31,isBus?.42:.31,.2,12),M.rubber);wh.rotation.z=Math.PI/2;wh.position.set(side*(w*.5),.31,zWheel);g.add(wh);}
- const lampMat=new THREE.MeshStandardMaterial({color:0xffefc6,emissive:0xffe9a8,emissiveIntensity:.5});
- for(const x of [-w*.32,w*.32]){cube(g,.27,.15,.07,lampMat,x,h*.54+.28,-d*.5);cube(g,.25,.14,.07,M.red,x,h*.42+.28,d*.5);}
+ const lampMat=new THREE.MeshStandardMaterial({color:0xffefc6,emissive:0xffe9a8,emissiveIntensity:.55});
+ const tailMat=new THREE.MeshStandardMaterial({color:0x9e292d,emissive:0x4b080a,emissiveIntensity:.22});
+ const brakeMeshes=[];
+ for(const x of [-w*.32,w*.32]){
+   cube(g,.27,.15,.07,lampMat,x,h*.54+.28,-d*.5);
+   const tail=cube(g,.25,.14,.07,tailMat,x,h*.42+.28,d*.5);brakeMeshes.push(tail);
+   cube(g,.08,.12,.08,M.dark,x,h+.36,-d*.1);
+ }
  g.position.set(lane,0,z);if(direction==='oncoming')g.rotation.y=Math.PI;
- g.userData={kind,direction,lane,speedFactor:direction==='oncoming'?rand(.55,.78):rand(.55,1.02),baseZ:z,hit:false};trafficRoot.add(g);traffic.push(g);return g;
+ const cruiseSpeed=isBus?11.5:isTruck?10.8:rand(11.5,17.2);
+ g.userData={kind,direction,lane,targetLane:lane,cruiseSpeed,currentSpeed:cruiseSpeed,baseZ:z,hit:false,brakeMeshes,changeCooldown:rand(2,6)};
+ trafficRoot.add(g);traffic.push(g);return g;
 }
 function createSignal(parent,x,z){
  const g=new THREE.Group();cyl(g,.075,.1,5.3,M.steel,0,2.65,0,8);cube(g,.55,1.65,.42,M.dark,0,4.45,0);
@@ -211,8 +219,9 @@ function buildWorld(theme){
 function resetTraffic(){
  clearGroup(trafficRoot);traffic=[];
  const types=['sedan','taxi','van','SUV','delivery truck','city bus'];
- for(let i=0;i<24;i++){const lane=LANES[i%3];const z=-90-i*52+rand(-12,12);makeVehicle(pick(types),'same',lane,z);}
- for(let i=0;i<14;i++){const lane=[1,5,9][i%3];const z=-115-i*72+rand(-18,18);makeVehicle(pick(types),'oncoming',lane,z);}
+ // Spread traffic over the full route so the city never feels empty.
+ for(let i=0;i<42;i++){const lane=LANES[i%3];const z=-100-i*58+rand(-18,18);makeVehicle(pick(types),'same',lane,z);}
+ for(let i=0;i<30;i++){const lane=[1,5,9][i%3];const z=-120-i*58+rand(-18,18);makeVehicle(pick(types),'oncoming',lane,z);}
 }
 function resetRun(){
  input.throttle=false;input.brake=false;speed=0;travel=0;routeDistance=0;score=0;passengers=0;served=0;missed=0;collisions=0;combo=1;stopDwell=0;gameTime=0;signalPenaltyCooldown=0;driverCamera=false;autoStop=true;bus.userData.indicatorTime=0;
@@ -279,11 +288,65 @@ function updateStops(dt,distances){
 }
 function updateTraffic(dt){
  for(const v of traffic){
-   const u=v.userData;const relative=u.direction==='oncoming'?speed*(1+u.speedFactor):speed*(1-u.speedFactor);
+   const u=v.userData;
+   const lanes=u.direction==='oncoming'?[1,5,9]:LANES;
+   let target=u.cruiseSpeed;
+   let leader=null,leaderGap=Infinity;
+
+   // Same-direction vehicles follow a safe gap instead of ghosting through one another.
+   if(u.direction==='same'){
+     for(const other of traffic){
+       if(other===v||other.userData.direction!=='same')continue;
+       if(Math.abs(other.position.x-v.position.x)>1.75||other.position.z>=v.position.z)continue;
+       const gap=v.position.z-other.position.z;
+       if(gap<leaderGap){leaderGap=gap;leader=other;}
+     }
+     if(leader&&leaderGap<32){
+       const gapFactor=clamp((leaderGap-5)/27,0,1);
+       target=Math.min(target,leader.userData.currentSpeed*gapFactor);
+     }
+
+     // AI vehicles react to the same signal cycle as the player.
+     for(const junction of intersections){
+       const gap=junction.position.z-v.position.z;
+       if(gap<=0||gap>42)continue;
+       const phase=(gameTime+junction.userData.phase)%28;
+       const light=phase<11?'red':phase<14?'amber':'green';
+       if(light!=='green')target=Math.min(target,Math.max(0,(gap-6)*.58));
+     }
+
+     // A slow vehicle may change lane when a neighbouring lane is clear.
+     u.changeCooldown-=dt;
+     if(leader&&leaderGap<16&&u.changeCooldown<=0){
+       const alternatives=lanes.filter(candidate=>candidate!==u.targetLane&&traffic.every(other=>
+         other===v||other.userData.direction!=='same'||
+         Math.abs(other.position.x-candidate)>1.55||
+         Math.abs(other.position.z-v.position.z)>24
+       ));
+       if(alternatives.length&&Math.random()<.18){
+         u.targetLane=pick(alternatives);
+         u.changeCooldown=rand(4,8);
+       }
+     }
+   }
+
+   u.currentSpeed=THREE.MathUtils.damp(u.currentSpeed,target,target<u.currentSpeed?3.2:0.85,dt);
+   v.position.x=THREE.MathUtils.damp(v.position.x,u.targetLane,2.0,dt);
+   const relative=u.direction==='oncoming'?speed+u.currentSpeed:speed-u.currentSpeed;
    v.position.z+=relative*dt;
-   if(v.position.z>30){u.hit=false;u.lane=u.direction==='oncoming'?pick([1,5,9]):pick(LANES);v.position.x=u.lane;v.position.z=-rand(460,950);}
+   const braking=target<u.currentSpeed-.55;
+   for(const light of u.brakeMeshes)light.material.emissiveIntensity=braking?.95:.22;
+
+   if(v.position.z>32){
+     u.hit=false;u.targetLane=pick(lanes);u.lane=u.targetLane;v.position.x=u.targetLane;
+     v.position.z=-rand(750,1500);
+     u.cruiseSpeed=u.kind==='city bus'?11.5:u.kind==='delivery truck'?10.8:rand(11.5,17.2);
+     u.currentSpeed=u.cruiseSpeed;
+   }
    if(!u.hit&&Math.abs(v.position.z-6)<4.7&&Math.abs(v.position.x-bus.position.x)<2.35&&speed>3){
-     u.hit=true;collisions++;combo=1;score=Math.max(0,score-300);speed*=.38;toast('TRAFFIC CONTACT','Keep a safe following distance · -300 points');audio.beep(140,.4);camera.position.x+=rand(-.5,.5);
+     u.hit=true;collisions++;combo=1;score=Math.max(0,score-300);speed*=.38;
+     toast('TRAFFIC CONTACT','Keep a safe following distance · -300 points');
+     audio.beep(140,.4);camera.position.x+=rand(-.5,.5);
    }
  }
 }

@@ -1,97 +1,120 @@
-# 🚌 BUSSIM — Singapore City Bus Simulator
-
-**A faceted low-poly 3D Singapore-inspired bus driving game with driver-seat first-person view, junction choices, automatic bus-stop braking, HDB estates, covered linkways and an extended 12-stop neighbourhood route.**
-
 <div align="center">
 
-[![▶ PLAY BUSSIM](https://img.shields.io/badge/▶_PLAY_BUSSIM-1C6878?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saifami5678.github.io/busSim/)
+![BUSSIM — Singapore City Bus Simulator](assets/bussim-banner.svg)
 
-[![↓ INSTALL BUSSIM](https://img.shields.io/badge/↓_INSTALL_BUSSIM-C08B24?style=for-the-badge&logo=android&logoColor=white)](https://saifami5678.github.io/busSim/)
+### A Singapore-inspired 3D city bus driving experience
 
-*Tap INSTALL BUSSIM to open the game, then use the in-game install prompt or your browser's **Install app / Add to Home screen** option.*
+**Take the wheel. Navigate the neighbourhood. Serve every stop.**
+
+[![PLAY NOW](https://img.shields.io/badge/▶_PLAY_NOW-B32635?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saifami5678.github.io/busSim/)
+[![INSTALL APP](https://img.shields.io/badge/↓_INSTALL_APP-C18B2B?style=for-the-badge&logo=android&logoColor=white)](https://saifami5678.github.io/busSim/)
+[![SOURCE CODE](https://img.shields.io/badge/⌘_SOURCE_CODE-203746?style=for-the-badge&logo=github&logoColor=white)](https://github.com/saifami5678/busSim)
+
+<sub>Browser game · Three.js · Progressive Web App · Built around Singapore street atmosphere</sub>
 
 </div>
 
-> **Installation note:** GitHub README pages cannot trigger an app installation directly. The INSTALL BUSSIM button opens the hosted game, where your browser can install it as a Progressive Web App (PWA). On some browsers, use the browser menu if the in-game install prompt is not shown.
+---
 
-## 🇸🇬 Singapore-inspired environment
+## The service
 
-- HDB-style residential blocks with open void-deck details, facade fins, rooftop equipment and rows of windows.
-- Distinctive low-poly mall, multi-storey car park, school, MRT-style station and clinic buildings.
-- An open-sided hawker centre with food-stall counters, awnings and seating.
-- Tropical trees, palms, neighbourhood shophouses, bicycle racks, letterboxes, bins and street lighting.
-- Bus-stop tactile pavement and extra roadside passenger-area details.
-- Left-side bus-stop shelters, passenger figures and stop signs.
-- A longer main-road layout with perpendicular estate-street junctions, left-side bus stops and Singapore-style road markings, inspired by the Tampines road hierarchy shown on local town maps.
-- Covered HDB linkways, paired streetlights and neighbourhood direction boards.
-- Three-lane traffic, local-style street furniture and a pedestrian bridge.
-- A detailed red-and-white city bus with destination display, passenger windows and a low-poly driver cockpit.
-- Switch between driver-seat first-person view and third-person chase view.
-- Choose left or right at marked junctions, with animated bus turns and route guidance.
+BUSSIM is a low-poly 3D bus simulator project inspired by Singapore's neighbourhood streets. Drive a red-and-white city bus, watch the traffic, pull in at roadside shelters and complete the SG-05 service.
 
-## Route layout
+| <div align="center">🚌 **12**<br>BUS STOPS</div> | <div align="center">🚦 **4**<br>JUNCTIONS</div> | <div align="center">🚗 **18**<br>STARTING VEHICLES</div> | <div align="center">🗺️ **3**<br>MAP STYLES</div> |
+|:---:|:---:|:---:|:---:|
 
-- The route is arranged around a continuous main avenue with perpendicular local-street junctions, rather than a collection of unrelated road names.
-- Junction labels use Tampines-area road names, including Tampines Avenue 4, Tampines Street 41, Tampines Central 1 and Tampines Avenue 5.
-- The road, kerbs and surrounding ground extend across the full 12-stop route so the final stops remain on the street rather than beyond the road surface.
-- Layout inspiration: [Singapore Land Authority OneMap](https://www.onemap.gov.sg/) and the [Tampines Town Map](https://www.tampines.org.sg/Resources/Documents/OurTown/tampinesestatemap.pdf).
+## Explore the city
 
-## Gameplay
+<div align="center">
 
-- Drive the extended route and serve all 12 bus stops, spaced approximately 285 metres apart in the game's displayed distance scale.
-- Toggle **AUTO STOP** in the main menu. When enabled, BUSSIM automatically brakes at each stop, pauses for a short boarding dwell, then continues the route.
-- Bus-stop shelters and passenger figures are placed beside the left kerb, outside the driving lanes.
-- Begin in the left lane, pull alongside each left-side bus stop and brake to a complete stop.
-- Avoid traffic and watch your speed as you approach each stop.
-- Change lanes to navigate around traffic.
-- Speed, distance, stops served and score are displayed on the HUD.
-- Keyboard and mobile touch controls.
-- Pause and restart support.
-- A redesigned main menu with a service overview, route information, driving-assist settings and a quick controls guide.
-- A pause screen with resume and return-to-main-menu options.
+| HDB Neighbourhood | Marina Waterfront | Downtown Core |
+|:---:|:---:|:---:|
+| Estate blocks, linkways and local shops | Waterfront towers and promenade details | High-rise buildings and urban plazas |
+
+</div>
+
+The environment includes:
+- HDB-inspired residential blocks, void-deck details and covered linkways.
+- A hawker centre, shophouses, school, clinic, mall and multi-storey car park.
+- Tropical trees, palms, streetlights, signs, pedestrian crossings and a footbridge.
+- Left-side bus shelters, passenger figures and roadside waiting areas.
+- Three-lane roads with lane markings, kerbs and footpaths.
+
+## Traffic and driving
+
+The road is populated with a mix of **sedans, taxis, vans, SUVs, delivery trucks and city buses**. Traffic vehicles have different sizes and movement speeds, so the road feels less empty and more varied.
+
+- Switch between the driver-seat camera and the chase camera.
+- Change lanes with gradual steering animation.
+- Brake manually or enable automatic stopping.
+- Pull alongside the left-side bus stop and come to a complete stop to serve it.
+- Choose left or right at marked junctions.
+- Track speed, distance, stops served and score on the driving HUD.
+
+## Route SG-05
+
+The route has 12 stops with approximately **360 metres between consecutive stops** on the game's displayed distance scale. The first stop is positioned further down the road, and the road surface, kerbs and footpaths continue across the full route.
+
+The junction names are inspired by Tampines-area street names, including Tampines Avenue 4, Tampines Street 41, Tampines Central 1 and Tampines Avenue 5. This is a fictional, Singapore-inspired game route—not an exact GPS recreation.
 
 ## Controls
 
-| Control | Action |
+| Keyboard / touch | Action |
 |---|---|
-| Left / Right arrows or A / D | Change lanes |
-| Hold Space | Manual brake (works with auto-stop off too) |
+| ← / → or A / D | Change lane |
+| Hold Space | Manual brake |
 | P | Pause / resume |
-| V | Switch driver POV / chase camera |
+| V | Switch driver / chase camera |
 | Q / E | Choose left / right at a junction |
-| Lane buttons / A-D | Gradual lane change (about 1 second) |
-| MENU button | Open pause menu |
-| On-screen buttons | Mobile steering and braking |
+| On-screen lane buttons | Change lane on mobile |
+| On-screen BRAKE button | Hold to brake |
+| MENU | Open pause options |
 
 ## Install BUSSIM
 
-1. Open the **[BUSSIM game](https://saifami5678.github.io/busSim/)** in Chrome or another supported browser.
+1. Open **[BUSSIM in your browser](https://saifami5678.github.io/busSim/)**.
 2. Wait for the game to load.
-3. Tap **↓ INSTALL** if it appears in the game.
-4. If it does not appear, open the browser menu and select **Install app** or **Add to Home screen**.
-5. Launch BUSSIM from your home screen or app list.
+3. Tap the in-game **INSTALL** button if your browser provides it.
+4. If no prompt appears, open the browser menu and choose **Install app** or **Add to Home screen**.
+5. Launch BUSSIM from your device's app list or home screen.
 
-## Automatic updates
+> The README's Install button opens the hosted game; GitHub README pages cannot directly trigger installation. BUSSIM is a Progressive Web App (PWA), not an Android APK. Installation availability depends on the browser and device.
 
-BUSSIM checks for updated files when the app opens and when it returns to the foreground. When updated files are published through GitHub Pages, the service worker can install the new version and refresh the game.
+## Project design
 
-An internet connection is needed to check for updates and load the Three.js library. Some files may be cached, but full offline gameplay is not guaranteed.
+| File | Purpose |
+|---|---|
+| `index.html` | Three.js scene, bus, traffic, stops, UI and gameplay |
+| `manifest.json` | PWA name, colours and install metadata |
+| `sw.js` | App-shell caching and update checks |
+| `icon.svg` | BUSSIM app icon |
+| `assets/bussim-banner.svg` | Custom README artwork |
 
-## Publish with GitHub Pages
+**Built with:** HTML · CSS · JavaScript · Three.js
 
-If the Play and Install links are not working yet:
+## Updates and performance
 
-1. Open this repository's **Settings → Pages**.
-2. Under **Build and deployment**, choose **Deploy from a branch**.
-3. Select branch **main** and folder **/(root)**.
+BUSSIM checks for new versions when the app opens and when it returns to the foreground. An internet connection is required to check for updates and load the Three.js library. Some files can be cached, but complete offline gameplay is not guaranteed.
+
+For smoother performance, close other heavy browser tabs and use a supported, up-to-date browser. The game uses stylised low-poly 3D graphics and is designed as an arcade-style driving experience rather than a full vehicle physics simulator.
+
+## Run with GitHub Pages
+
+If the Play link is not available yet:
+
+1. Open the repository's **Settings → Pages**.
+2. Set **Build and deployment** to **Deploy from a branch**.
+3. Select **main** and **/(root)**.
 4. Save and wait for GitHub Pages to publish.
 
-## Project files
+---
 
-- `index.html` — 3D game, environment and controls
-- `manifest.json` — PWA installation settings
-- `sw.js` — caching and update worker
-- `icon.svg` — app icon
-- `README.md` — project guide
+<div align="center">
 
-Built with HTML, CSS, JavaScript and Three.js. BUSSIM uses stylised low-poly 3D graphics and arcade-style junction turns; it is not a geographically exact route or a full real-world driving simulator.
+**BUSSIM · SERVICE SG-05**
+
+*Inspired by Singapore streets. Built for the joy of driving.*
+
+[PLAY BUSSIM](https://saifami5678.github.io/busSim/) · [VIEW SOURCE](https://github.com/saifami5678/busSim)
+
+</div>

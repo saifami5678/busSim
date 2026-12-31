@@ -19,3 +19,23 @@
 .hud-right{right:7px;top:54px;gap:5px}.weather-chip,.hud-toggle{padding:6px 7px;font-size:6px;gap:5px}.weather-chip span:first-child{font-size:11px}.hud-toggle b{font-size:6px}.hud-right .hud-toggle{max-width:110px}
 .driving-controls{bottom:15px;padding:0 8px;gap:4px}.steering-controls,.pedal-controls{gap:5px}.drive-button{width:46px;height:48px;border-radius:8px;gap:3px}.drive-button span{font-size:17px}.drive-button small{font-size:6px}.drive-button.brake-pedal,.drive-button.accelerate{height:57px;width:50px}.drive-button.utility{width:40px;height:42px}.utility-controls{gap:3px}.utility-controls .hud-toggle{min-width:78px;padding:5px 6px;font-size:6px}.keyboard-hint{display:none}.drive-toast{top:20%}.drive-toast b{font-size:14px}.stop-prompt{top:33%;padding:8px 10px}.stop-prompt b{font-size:7px}.stop-prompt small{font-size:6px}}
 @media(max-height:560px) and (min-width:681px){.hero-layout{padding:10px 0}.hero-copy h1{font-size:62px}.dispatch-card{padding:12px}.dispatch-route{height:72px}.dispatch-stats{padding:8px 0;margin-top:8px}.map-options{margin-top:6px}.menu-screen{padding-top:12px;padding-bottom:8px}.hud-left{top:67px}.driving-controls{bottom:12px}.drive-button{height:48px}.drive-button.brake-pedal,.drive-button.accelerate{height:56px}}@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* Five-pass service upgrade: compact live passenger and service indicators. */
+.service-stats{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:7px}
+.service-stats>div{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:9px 11px;border:1px solid #ffffff20;border-radius:7px;background:#071923d9;backdrop-filter:blur(8px)}
+.service-stats span{font-size:7px;letter-spacing:1.05px;color:#96aeb1}
+.service-stats b{font:700 16px 'Barlow Condensed',sans-serif;color:var(--gold)}
+.result-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.result-grid div{min-width:0}
+.result-grid b{font-variant-numeric:tabular-nums}
+.weather-chip{border-color:#ffffff32}
+@media(max-width:680px){
+ .service-stats{gap:4px;margin-top:5px}
+ .service-stats>div{padding:6px 7px;align-items:flex-start;flex-direction:column;gap:3px}
+ .service-stats span{font-size:5px;letter-spacing:.65px}
+ .service-stats b{font-size:13px}
+ .result-grid{gap:5px}
+ .result-grid div{padding:8px 3px}
+ .result-grid b{font-size:18px}
+ .result-grid small{font-size:6px;letter-spacing:.55px}
+}

@@ -63,6 +63,19 @@ This release is a five-pass upgrade of the game systems—not just a menu reskin
 - Missed stops, red-light violations and collisions affect service quality.
 - Your personal-best score is saved locally on the device.
 
+## Five implementation commits
+
+<details>
+<summary>Open the five consecutive upgrade commits</summary>
+
+1. [Upgrade 1/5 — Route and station spacing](https://github.com/saifami5678/busSim/commit/2c9d0ab4a6a6bcdd4e84aadb3367eefc33074201)
+2. [Upgrade 2/5 — Traffic AI and density](https://github.com/saifami5678/busSim/commit/41291e7731e4bcb3ae9a164a7e1555c368dd4117)
+3. [Upgrade 3/5 — Bus handling and cockpit](https://github.com/saifami5678/busSim/commit/ebebeaf1f3c92565abc2efb17d2baa4b3af4a16e)
+4. [Upgrade 4/5 — Weather and street atmosphere](https://github.com/saifami5678/busSim/commit/6c7f95c369710295cda01f21c244b2373a65cbdc)
+5. [Upgrade 5/5 — Passenger service and progression](https://github.com/saifami5678/busSim/commit/c641b9066b3754b2ec726e1e7ed0495bd0a8eebd)
+
+</details>
+
 ## Choose a district
 
 | District | Look and atmosphere |

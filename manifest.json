@@ -1,14 +1,14 @@
 {
   "id": "./",
-  "name": "BUSSIM — City Route Runner",
+  "name": "BUSSIM — Singapore City Bus Simulator",
   "short_name": "BUSSIM",
-  "description": "A 3D city bus-driving game. Follow the route and serve five bus stops.",
+  "description": "Drive a 3D Singapore-inspired city bus, serve passengers and navigate living traffic.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "landscape",
-  "background_color": "#07101c",
-  "theme_color": "#07101c",
+  "background_color": "#091723",
+  "theme_color": "#091723",
   "icons": [
     {
       "src": "./icon.svg",

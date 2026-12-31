@@ -2,7 +2,7 @@
   "id": "./",
   "name": "BUSSIM — Singapore City Bus Simulator",
   "short_name": "BUSSIM",
-  "description": "Drive a 3D Singapore-inspired city bus, serve passengers and navigate living traffic.",
+  "description": "Drive a 4.55 km Singapore-inspired city bus route, manage 72 passengers, navigate live traffic and changing tropical weather.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

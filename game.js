@@ -213,7 +213,7 @@ function resetTraffic(){
  for(let i=0;i<14;i++){const lane=[1,5,9][i%3];const z=-115-i*72+rand(-18,18);makeVehicle(pick(types),'oncoming',lane,z);}
 }
 function resetRun(){
- speed=0;travel=0;routeDistance=0;score=0;passengers=0;served=0;missed=0;collisions=0;combo=1;stopDwell=0;gameTime=0;signalPenaltyCooldown=0;driverCamera=false;autoStop=true;bus.userData.indicatorTime=0;
+ input.throttle=false;input.brake=false;speed=0;travel=0;routeDistance=0;score=0;passengers=0;served=0;missed=0;collisions=0;combo=1;stopDwell=0;gameTime=0;signalPenaltyCooldown=0;driverCamera=false;autoStop=true;bus.userData.indicatorTime=0;
  bus.position.set(LANES[0],0,6);bus.rotation.set(0,0,0);bus.visible=true;
  for(const s of stops){s.position.z=s.userData.baseZ;s.visible=true;s.userData.served=false;s.userData.missed=false;s.userData.dwell=0;s.userData.people.visible=true;}
  for(const j of intersections){j.position.z=j.userData.baseZ;j.userData.passed=false;}
@@ -233,7 +233,7 @@ function shiftLane(direction){
 }
 function getNextStop(){return stops.find(s=>!s.userData.served&&!s.userData.missed)||null;}
 function updateHud(stop,dist,percent){
- $('speedValue').textContent=Math.round(speed*3.6);$('passengerValue').textContent=passengers.toString();$('scoreValue').textContent=Math.max(0,score).toString().padStart(5,'0');$('comboValue').textContent='x'+combo;
+ $('speedValue').textContent=Math.round(speed*3.6);$('passengerValue').textContent=passengers.toString();$('scoreValue').textContent=Math.floor(Math.max(0,score)).toString().padStart(5,'0');$('comboValue').textContent='x'+combo;
  $('routePercent').textContent=Math.round(percent*100)+'%';$('routeProgressBar').style.width=(percent*100)+'%';
  if(stop){$('stationNumber').textContent=String(stop.userData.index+1).padStart(2,'0')+' / 12';$('nextStopName').textContent=stop.userData.name;$('stopDistance').textContent=Math.max(0,Math.round(dist));$('distanceBar').style.width=(clamp(1-dist/STOP_GAP,0,1)*100)+'%';
    let advice='Keep left and prepare to pull in.';if(laneIndex()!==0)advice='Move to the far-left lane for this stop.';else if(dist<70)advice=autoStop?'Auto-stop assist is preparing to brake.':'Brake smoothly at the stop marker.';if(dist<22)advice='Hold position at the stop and board passengers.';$('stopAdvice').textContent=advice;
@@ -257,7 +257,7 @@ const signalMats={redOn:new THREE.MeshStandardMaterial({color:0xff4545,emissive:
 function updateStops(dt,distances){
  const stop=getNextStop();if(!stop)return {stop:null,dist:0,autoBrake:false};
  const dist=6-stop.position.z;const inBay=laneIndex()===0&&Math.abs(bus.position.x-LANES[0])<.8;
- const autoBrake=autoStop&&inBay&&dist<27&&dist>5;
+ const brakeAt=14+(speed*speed)/(2*6.1)+2;const autoBrake=autoStop&&inBay&&dist<brakeAt&&dist>4;
  const near=dist<90&&dist> -10;
  setPrompt(near,'APPROACHING STATION',inBay?'Stop close to the shelter and board passengers.':'Move to the far-left lane before the station.');
  if(dist<=18&&dist>=-3&&inBay&&speed<1.45){
@@ -286,13 +286,13 @@ function updateTraffic(dt){
 }
 function updateScenery(dz){for(const o of scenery){o.position.z+=dz;if(o.position.z>80)o.position.z-=ROUTE_REPEAT;}}
 function endRun(){
- state='end';$('gameHUD').classList.add('hidden');$('endScreen').classList.remove('hidden');
- $('finalScore').textContent=Math.max(0,score).toString().padStart(5,'0');$('resultPassengers').textContent=passengers;$('resultStops').textContent=served+' / 12';$('resultCollisions').textContent=collisions;$('resultSummary').textContent='You travelled '+Math.floor(travel)+' metres, served '+served+' stations and missed '+missed+'.';
+ state='end';audio.update(0,false);input.throttle=false;input.brake=false;$('gameHUD').classList.add('hidden');$('endScreen').classList.remove('hidden');
+ $('finalScore').textContent=Math.floor(Math.max(0,score)).toString().padStart(5,'0');$('resultPassengers').textContent=passengers;$('resultStops').textContent=served+' / 12';$('resultCollisions').textContent=collisions;$('resultSummary').textContent='You travelled '+Math.floor(travel)+' metres, served '+served+' stations and missed '+missed+'.';
  $('resultRating').textContent=collisions===0&&missed===0?'ELITE DRIVER · FLAWLESS SHIFT':served>=9?'SOLID SERVICE · WELL DRIVEN':'SHIFT COMPLETE · KEEP PRACTISING';
 }
 function updateGame(dt){
  gameTime+=dt;const stop=getNextStop();const stopDist=stop?6-stop.position.z:9999;const leftLane=laneIndex()===0;
- const autoBraking=autoStop&&leftLane&&stop&&stopDist<27&&stopDist>5;
+ const brakeAt=14+(speed*speed)/(2*6.1)+2;const autoBraking=autoStop&&leftLane&&stop&&stopDist<brakeAt&&stopDist>4;
  let targetSpeed=input.brake||autoBraking?0:(input.throttle?18.2:12.5);
  const accel=targetSpeed<speed?6.1:2.5;speed=targetSpeed<speed?Math.max(targetSpeed,speed-accel*dt):Math.min(targetSpeed,speed+accel*dt);
  const dz=speed*dt;travel+=dz;routeDistance=clamp(travel/ROUTE_LENGTH,0,1);
@@ -327,7 +327,7 @@ function startGame(){
 }
 function pauseGame(){if(state!=='drive')return;state='paused';$('pauseScreen').classList.remove('hidden');input.throttle=false;input.brake=false;audio.update(0,false);}
 function resumeGame(){if(state!=='paused')return;state='drive';$('pauseScreen').classList.add('hidden');}
-function dispatch(){state='menu';$('pauseScreen').classList.add('hidden');$('endScreen').classList.add('hidden');$('helpScreen').classList.add('hidden');$('gameHUD').classList.add('hidden');$('menuScreen').classList.remove('hidden');input.throttle=false;input.brake=false;audio.update(0,false);}
+function dispatch(){input.throttle=false;input.brake=false;state='menu';$('pauseScreen').classList.add('hidden');$('endScreen').classList.add('hidden');$('helpScreen').classList.add('hidden');$('gameHUD').classList.add('hidden');$('menuScreen').classList.remove('hidden');input.throttle=false;input.brake=false;audio.update(0,false);}
 function setupInput(){
  $('startBtn').onclick=startGame;$('howBtn').onclick=()=>$('helpScreen').classList.remove('hidden');
  document.querySelectorAll('.map-option').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.map-option').forEach(x=>x.classList.toggle('active',x===b));buildWorld(b.dataset.map);}));

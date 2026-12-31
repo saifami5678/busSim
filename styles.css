@@ -39,3 +39,18 @@
  .result-grid b{font-size:18px}
  .result-grid small{font-size:6px;letter-spacing:.55px}
 }
+
+
+/* Keep the expanded shift report usable on short landscape screens. */
+@media(max-height:560px){
+ .modal-screen{overflow-y:auto;align-items:start;justify-content:center;padding:10px}
+ .modal-card{margin:auto;padding:18px}
+ .modal-card h2{font-size:36px;margin:8px 0}
+ .modal-card>p{margin-bottom:10px;font-size:10px}
+ .result-score{margin:8px 0;padding:8px}
+ .result-score b{font-size:30px}
+ .result-rating{margin:9px 0}
+ .text-btn{padding-top:8px}
+ .result-grid{gap:5px}
+ .result-grid div{padding:7px 3px}
+}

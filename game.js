@@ -14,7 +14,7 @@ const MAPS = {
  downtown:{name:'Downtown Core',sky:0x91aeba,fog:0x91aeba,ground:0x71786d,buildings:[0x718896,0x8e9da1,0x667c8b,0xa8aba4,0x748d91]}
 };
 const STOP_NAMES=['Tampines West','Our Tampines Hub','Tampines Avenue 5','Greenview Estate','Tampines Primary','Central Market','Tampines North','Sun Plaza Park','Eastlink Mall','Tampines Street 41','Town Centre','Tampines Interchange'];
-const STOP_GAP=260, FIRST_STOP=230, ROUTE_LENGTH=3350, ROUTE_REPEAT=1650, LANES=[-9,-5,-1];
+const STOP_GAP=340, FIRST_STOP=300, ROUTE_LENGTH=4550, ROUTE_REPEAT=1850, LANES=[-9,-5,-1];
 let selectedMap='estate',state='menu',renderer,scene,camera,bus,cockpit,wheelMeshes=[];
 let sceneryRoot,trafficRoot,stopRoot,intersectionRoot,roadMaterial,groundMaterial,roadDashMesh;const scrollRoadGroups=[];
 let scenery=[],traffic=[],stops=[],intersections=[],clouds=[];
@@ -42,22 +42,22 @@ function sphere(parent,r,mat,x=0,y=0,z=0,segments=10){const o=new THREE.Mesh(new
 function plane(parent,w,d,mat,x,y,z){const o=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat);o.rotation.x=-Math.PI/2;o.position.set(x,y,z);o.receiveShadow=true;parent.add(o);return o;}
 function signTexture(title,subtitle=''){const c=document.createElement('canvas');c.width=512;c.height=160;const x=c.getContext('2d');x.fillStyle='#123c45';x.fillRect(0,0,512,160);x.fillStyle='#f0ce60';x.fillRect(0,0,9,160);x.fillStyle='#f5f3e9';x.font='bold 38px Arial';x.fillText(title.toUpperCase(),28,68);x.fillStyle='#a9c6c6';x.font='bold 20px Arial';x.fillText(subtitle.toUpperCase(),30,112);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
 function texturedBoard(parent,w,h,title,subtitle,x,y,z){const mat=new THREE.MeshStandardMaterial({map:signTexture(title,subtitle),roughness:.7});const mesh=cube(parent,w,h,.12,mat,x,y,z);return mesh;}
-function makeInstancedDashes(xs){const count=xs.length*220,geo=new THREE.BoxGeometry(.11,.025,6.2),mesh=new THREE.InstancedMesh(geo,M.white,count),dummy=new THREE.Object3D();let n=0;for(const x of xs)for(let z=20;z>-3500;z-=16){dummy.position.set(x,.015,z);dummy.updateMatrix();mesh.setMatrixAt(n++,dummy.matrix);}mesh.count=n;mesh.instanceMatrix.needsUpdate=true;roadDashMesh=mesh;scene.add(mesh);}
+function makeInstancedDashes(xs){const count=xs.length*330,geo=new THREE.BoxGeometry(.11,.025,6.2),mesh=new THREE.InstancedMesh(geo,M.white,count),dummy=new THREE.Object3D();let n=0;for(const x of xs)for(let z=20;z>-5200;z-=16){dummy.position.set(x,.015,z);dummy.updateMatrix();mesh.setMatrixAt(n++,dummy.matrix);}mesh.count=n;mesh.instanceMatrix.needsUpdate=true;roadDashMesh=mesh;scene.add(mesh);}
 function makeRoad(){
  const groundTexCanvas=document.createElement('canvas');groundTexCanvas.width=256;groundTexCanvas.height=256;const gx=groundTexCanvas.getContext('2d');gx.fillStyle='#394247';gx.fillRect(0,0,256,256);for(let i=0;i<2400;i++){const shade=Math.floor(rand(45,90));gx.fillStyle='rgba('+shade+','+shade+','+shade+',0.22)';gx.fillRect(Math.random()*256,Math.random()*256,1,1);}const roadTex=new THREE.CanvasTexture(groundTexCanvas);roadTex.wrapS=roadTex.wrapT=THREE.RepeatWrapping;roadTex.repeat.set(3,90);roadTex.colorSpace=THREE.SRGBColorSpace;roadMaterial=new THREE.MeshStandardMaterial({map:roadTex,roughness:.96});
- groundMaterial=material(MAPS[selectedMap].ground,.98);plane(scene,260,4400,groundMaterial,0,-.34,-2120);
- plane(scene,29,4150,roadMaterial,0,0,-2030);
- for(const side of [-1,1]){plane(scene,6.5,4200,M.concrete,side*17.5,0,-2050);cube(scene,.2,.16,4200,M.kerb,side*13.95,.06,-2050);cube(scene,.12,.035,4200,M.white,side*13.5,.025,-2050);}
- cube(scene,1.2,.08,4200,material(0x657a57),0,.05,-2050);
- cube(scene,.12,.035,4200,M.yellow,-.72,.025,-2050);cube(scene,.12,.035,4200,M.yellow,.72,.025,-2050);
+ groundMaterial=material(MAPS[selectedMap].ground,.98);plane(scene,300,5600,groundMaterial,0,-.34,-2750);
+ plane(scene,29,5450,roadMaterial,0,0,-2675);
+ for(const side of [-1,1]){plane(scene,6.5,5450,M.concrete,side*17.5,0,-2675);cube(scene,.2,.16,5450,M.kerb,side*13.95,.06,-2675);cube(scene,.12,.035,5450,M.white,side*13.5,.025,-2675);}
+ cube(scene,1.2,.08,5450,material(0x657a57),0,.05,-2675);
+ cube(scene,.12,.035,5450,M.yellow,-.72,.025,-2675);cube(scene,.12,.035,5450,M.yellow,.72,.025,-2675);
  makeInstancedDashes([-7,-3,3,7]);
- const outer=new THREE.Mesh(new THREE.BoxGeometry(.13,.035,4200),M.white);outer.position.set(-13.1,.025,-2050);scene.add(outer);
+ const outer=new THREE.Mesh(new THREE.BoxGeometry(.13,.035,5450),M.white);outer.position.set(-13.1,.025,-2675);scene.add(outer);
  const outer2=outer.clone();outer2.position.x=13.1;scene.add(outer2);
  const stopBay=material(0x8f5552,.9),bayGroup=new THREE.Group(),arrowGroup=new THREE.Group();
- for(let z=-140;z>-3400;z-=520){cube(bayGroup,3.5,.026,80,stopBay,-9.2,.02,z);for(let j=0;j<5;j++)cube(bayGroup,.15,.03,2.5,M.white,-11.25,.02,z-30+j*14);}
- scene.add(bayGroup);scrollRoadGroups.push({group:bayGroup,wrap:520});
+ for(let i=0;i<12;i++){const z=-FIRST_STOP-i*STOP_GAP;cube(bayGroup,3.5,.026,28,stopBay,-9.2,.02,z);for(let j=0;j<5;j++)cube(bayGroup,.15,.03,1.4,M.white,-11.25,.025,z-10+j*5);}
+ scene.add(bayGroup);scrollRoadGroups.push({group:bayGroup,wrap:999999});
  // Repeating bus-lane arrows scroll past the cab with the road.
- for(let z=-70;z>-3450;z-=110){const arrow=cube(arrowGroup,.65,.026,3.7,M.white,-9,.02,z);arrow.rotation.y=0;cube(arrowGroup,.12,.03,1.8,M.white,-9.27,.02,z+1.8).rotation.x=-.55;cube(arrowGroup,.12,.03,1.8,M.white,-8.73,.02,z+1.8).rotation.x=.55;}
+ for(let z=-70;z>-5200;z-=110){const arrow=cube(arrowGroup,.65,.026,3.7,M.white,-9,.02,z);arrow.rotation.y=0;cube(arrowGroup,.12,.03,1.8,M.white,-9.27,.02,z+1.8).rotation.x=-.55;cube(arrowGroup,.12,.03,1.8,M.white,-8.73,.02,z+1.8).rotation.x=.55;}
  scene.add(arrowGroup);scrollRoadGroups.push({group:arrowGroup,wrap:110});
 }
 function addWindow(group,x,y,z,side,bright=false){const win=cube(group,.075,.88,1.0,bright?M.glassLit:M.glass,x,y,z);win.rotation.y=side<0?0:Math.PI;return win;}
@@ -106,10 +106,10 @@ function makeBridge(z){
 function clearGroup(group){for(const c of [...group.children]){c.traverse(o=>{if(o.geometry)o.geometry.dispose();});group.remove(c);}}
 function buildCity(theme){
  clearGroup(sceneryRoot);scenery=[];
- for(let i=0;i<24;i++){for(const side of [-1,1]){const z=-55-i*67;const b=makeBuilding(side,z,i+(side===1?2:0),theme);sceneryRoot.add(b);scenery.push(b);}}
- for(let i=0;i<34;i++){for(const side of [-1,1]){const z=15-i*49;const tree=makeTree(side,z,(i+ (side>0?1:0))%4===0);sceneryRoot.add(tree);scenery.push(tree);}}
- for(let i=0;i<26;i++){for(const side of [-1,1]){const l=makeLamp(side,5-i*64);sceneryRoot.add(l);scenery.push(l);}}
- for(const z of [-510,-1450,-2400]){const bridge=makeBridge(z);sceneryRoot.add(bridge);scenery.push(bridge);}
+ for(let i=0;i<28;i++){for(const side of [-1,1]){const z=-55-i*67;const b=makeBuilding(side,z,i+(side===1?2:0),theme);sceneryRoot.add(b);scenery.push(b);}}
+ for(let i=0;i<38;i++){for(const side of [-1,1]){const z=15-i*49;const tree=makeTree(side,z,(i+ (side>0?1:0))%4===0);sceneryRoot.add(tree);scenery.push(tree);}}
+ for(let i=0;i<30;i++){for(const side of [-1,1]){const l=makeLamp(side,5-i*64);sceneryRoot.add(l);scenery.push(l);}}
+ for(const z of [-850,-1900,-2950,-4050]){const bridge=makeBridge(z);sceneryRoot.add(bridge);scenery.push(bridge);}
  // District-specific waterfront and city details.
  if(theme==='waterfront'){
    const water=material(0x267f91,.32,.12);plane(sceneryRoot,11,165,water,-25,-.12,-650);
@@ -206,7 +206,7 @@ function buildWorld(theme){
  selectedMap=theme;const cfg=MAPS[theme];scene.background.setHex(cfg.sky);scene.fog.color.setHex(cfg.fog);groundMaterial.color.setHex(cfg.ground);
  buildCity(theme);
  clearGroup(stopRoot);stops=[];for(let i=0;i<12;i++)stops.push(makeStop(i));
- clearGroup(intersectionRoot);intersections=[];[-490,-1190,-1900,-2600].forEach((z,i)=>intersections.push(makeIntersection(z,i)));
+ clearGroup(intersectionRoot);intersections=[];[-810,-1510,-2530,-3550].forEach((z,i)=>intersections.push(makeIntersection(z,i)));
 }
 function resetTraffic(){
  clearGroup(trafficRoot);traffic=[];
@@ -305,7 +305,7 @@ function updateGame(dt){
  updateScenery(dz);
  if(roadDashMesh){roadDashMesh.position.z+=dz;if(roadDashMesh.position.z>16)roadDashMesh.position.z-=16;}
  for(const item of scrollRoadGroups){item.group.position.z+=dz;if(item.group.position.z>item.wrap)item.group.position.z-=item.wrap;}
- if(roadMaterial.map)roadMaterial.map.offset.y=(roadMaterial.map.offset.y+dz/4150)%1;
+ if(roadMaterial.map)roadMaterial.map.offset.y=(roadMaterial.map.offset.y+dz/5450)%1;
  for(const s of stops)s.position.z+=dz;
  for(const j of intersections)j.position.z+=dz;
  const stopState=updateStops(dt);

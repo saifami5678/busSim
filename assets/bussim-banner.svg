@@ -39,7 +39,7 @@
  <text x="95" y="92" font-size="20" font-weight="700" letter-spacing="7">SINGAPORE CITY BUS SIMULATOR</text>
  <text x="90" y="205" font-size="78" font-weight="900" letter-spacing="-2" fill="#f5f7f1">BUS<tspan fill="#f2ce69">SIM</tspan></text>
  <text x="95" y="248" font-size="22" fill="#c2d6d8" letter-spacing="4">TAKE THE WHEEL. OWN THE ROUTE.</text>
- <text x="95" y="300" font-size="15" fill="#a9c5c9" letter-spacing="2">HDB ESTATES  /  CITY TRAFFIC  /  12 STOPS  /  3 MAPS</text>
+ <text x="95" y="300" font-size="15" fill="#a9c5c9" letter-spacing="2">4.55 KM ROUTE  /  72 TRAFFIC VEHICLES  /  12 STATIONS  /  3 DISTRICTS</text>
 </g>
 <path d="M96 330h370" stroke="#f2ce69" stroke-width="4" filter="url(#glow)"/>
 <text x="1500" y="580" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#c4d5d2" letter-spacing="3">SERVICE SG-05</text>

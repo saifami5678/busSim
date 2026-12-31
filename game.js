@@ -14,12 +14,13 @@ const MAPS = {
  downtown:{name:'Downtown Core',sky:0x91aeba,fog:0x91aeba,ground:0x71786d,buildings:[0x718896,0x8e9da1,0x667c8b,0xa8aba4,0x748d91]}
 };
 const STOP_NAMES=['Tampines West','Our Tampines Hub','Tampines Avenue 5','Greenview Estate','Tampines Primary','Central Market','Tampines North','Sun Plaza Park','Eastlink Mall','Tampines Street 41','Town Centre','Tampines Interchange'];
-const STOP_GAP=340, FIRST_STOP=300, ROUTE_LENGTH=4550, ROUTE_REPEAT=1850, LANES=[-9,-5,-1];
+const STOP_GAP=340, FIRST_STOP=300, ROUTE_LENGTH=4550, ROUTE_REPEAT=1850, LANES=[-9,-5,-1], BUS_CAPACITY=72;
 let selectedMap='estate',state='menu',renderer,scene,camera,bus,cockpit,wheelMeshes=[];
 let sceneryRoot,trafficRoot,stopRoot,intersectionRoot,roadMaterial,groundMaterial,roadDashMesh;
 let rainField=null,rainGeometry=null,rainPositions=null,sunLight=null,weatherType='clear',rainCount=0;const scrollRoadGroups=[];
 let scenery=[],traffic=[],stops=[],intersections=[],clouds=[];
 let speed=0,travel=0,score=0,passengers=0,served=0,missed=0,collisions=0,combo=1;
+let totalBoarded=0,totalAlighted=0,fareCredits=0,serviceQuality=100,bestScore=0;
 let autoStop=true,driverCamera=false,soundOn=true,toastUntil=0,signalPenaltyCooldown=0,stopDwell=0;
 let gameTime=0,routeDistance=0;
 const input={throttle:false,brake:false};
@@ -275,7 +276,7 @@ function resetTraffic(){
  for(let i=0;i<30;i++){const lane=[1,5,9][i%3];const z=-120-i*58+rand(-18,18);makeVehicle(pick(types),'oncoming',lane,z);}
 }
 function resetRun(){
- input.throttle=false;input.brake=false;speed=0;travel=0;routeDistance=0;score=0;passengers=0;served=0;missed=0;collisions=0;combo=1;stopDwell=0;gameTime=0;signalPenaltyCooldown=0;driverCamera=false;autoStop=true;bus.userData.indicatorTime=0;
+ input.throttle=false;input.brake=false;speed=0;travel=0;routeDistance=0;score=0;passengers=0;totalBoarded=0;totalAlighted=0;fareCredits=0;serviceQuality=100;served=0;missed=0;collisions=0;combo=1;stopDwell=0;gameTime=0;signalPenaltyCooldown=0;driverCamera=false;autoStop=true;bus.userData.indicatorTime=0;
  bus.position.set(LANES[0],0,6);bus.rotation.set(0,0,0);bus.visible=true;
  for(const s of stops){s.position.z=s.userData.baseZ;s.visible=true;s.userData.served=false;s.userData.missed=false;s.userData.dwell=0;s.userData.people.visible=true;}
  for(const j of intersections){j.position.z=j.userData.baseZ;j.userData.passed=false;}
@@ -296,7 +297,7 @@ function shiftLane(direction){
 }
 function getNextStop(){return stops.find(s=>!s.userData.served&&!s.userData.missed)||null;}
 function updateHud(stop,dist,percent){
- $('speedValue').textContent=Math.round(speed*3.6);$('passengerValue').textContent=passengers.toString();$('scoreValue').textContent=Math.floor(Math.max(0,score)).toString().padStart(5,'0');$('comboValue').textContent='x'+combo;
+ $('speedValue').textContent=Math.round(speed*3.6);$('passengerValue').textContent=passengers.toString();$('scoreValue').textContent=Math.floor(Math.max(0,score)).toString().padStart(5,'0');$('comboValue').textContent='x'+combo;$('fareValue').textContent=String(fareCredits);$('qualityValue').textContent=Math.round(serviceQuality)+'%';
  $('routePercent').textContent=Math.round(percent*100)+'%';$('routeProgressBar').style.width=(percent*100)+'%';
  if(stop){$('stationNumber').textContent=String(stop.userData.index+1).padStart(2,'0')+' / 12';$('nextStopName').textContent=stop.userData.name;$('stopDistance').textContent=Math.max(0,Math.round(dist));$('distanceBar').style.width=(clamp(1-dist/STOP_GAP,0,1)*100)+'%';
    let advice='Keep left and prepare to pull in.';if(laneIndex()!==0)advice='Move to the far-left lane for this stop.';else if(dist<70)advice=autoStop?'Auto-stop assist is preparing to brake.':'Brake smoothly at the stop marker.';if(dist<22)advice='Hold position at the stop and board passengers.';$('stopAdvice').textContent=advice;
@@ -310,7 +311,7 @@ function updateSignals(dt){
   if(dist>0&&dist<90&&light==='red'&&dist<nearestDist){nearestDist=dist;nearestRed=true;}
   if(!j.userData.passed&&j.position.z>15){
     j.userData.passed=true;
-    if(light==='red'&&speed>2&&signalPenaltyCooldown<=0){score=Math.max(0,score-240);combo=1;signalPenaltyCooldown=2;toast('RED LIGHT','Signal violation · -240 points');audio.beep(190,.3);}
+    if(light==='red'&&speed>2&&signalPenaltyCooldown<=0){score=Math.max(0,score-240);combo=1;serviceQuality=Math.max(0,serviceQuality-10);signalPenaltyCooldown=2;toast('RED LIGHT','Signal violation · -240 points');audio.beep(190,.3);}
     else if(light==='green'&&speed<17){score+=40;}
   }
  }
@@ -327,12 +328,15 @@ function updateStops(dt,distances){
    stop.userData.dwell+=dt;stopDwell=stop.userData.dwell;
    $('stopPromptTitle').textContent='BOARDING PASSENGERS';$('stopPromptText').textContent='Please hold · doors open · '+Math.max(0,Math.ceil(2.5-stop.userData.dwell))+'s';
    if(stop.userData.dwell>=2.5){
-     stop.userData.served=true;served++;const boarded=Math.floor(rand(14,31));passengers+=boarded;combo=Math.min(8,combo+1);const points=500+boarded*12+combo*35;score+=points;stop.userData.people.visible=false;
-     toast('STATION SERVED','+'+boarded+' passengers · +'+points+' points');audio.beep(880,.22);audio.beep(1180,.3);setPrompt(false,'','');
+     stop.userData.served=true;served++;const alighting=Math.min(passengers,Math.floor(rand(3,13)));passengers-=alighting;totalAlighted+=alighting;
+     const boarded=Math.min(Math.floor(rand(14,31)),BUS_CAPACITY-passengers);passengers+=boarded;totalBoarded+=boarded;fareCredits+=boarded*12;
+     const stopAccuracy=Math.round(160*clamp(1-Math.abs(dist-8)/18,0,1));
+     combo=Math.min(8,combo+1);const points=500+boarded*12+combo*35+stopAccuracy;score+=points;serviceQuality=Math.min(100,serviceQuality+2);stop.userData.people.visible=false;
+     toast('STATION SERVED',boarded+' boarded · '+alighting+' alighted · +'+points+' points');audio.beep(880,.22);audio.beep(1180,.3);setPrompt(false,'','');
      stopDwell=0;if(served===12)toast('ALL STATIONS SERVED','Complete the final stretch to the interchange.',4);
    }
  }else if(dist<-12){
-   stop.userData.missed=true;missed++;combo=1;score=Math.max(0,score-350);toast('STOP MISSED','Keep an eye on the next station · -350 points');setPrompt(false,'','');stopDwell=0;
+   stop.userData.missed=true;missed++;combo=1;serviceQuality=Math.max(0,serviceQuality-8);score=Math.max(0,score-350);toast('STOP MISSED','Keep an eye on the next station · -350 points');setPrompt(false,'','');stopDwell=0;
  }
  if(!near&&dist>90)setPrompt(false,'','');
  return {stop:getNextStop(),dist,autoBrake};
@@ -395,7 +399,7 @@ function updateTraffic(dt){
      u.currentSpeed=u.cruiseSpeed;
    }
    if(!u.hit&&Math.abs(v.position.z-6)<4.7&&Math.abs(v.position.x-bus.position.x)<2.35&&speed>3){
-     u.hit=true;collisions++;combo=1;score=Math.max(0,score-300);speed*=.38;
+     u.hit=true;collisions++;combo=1;serviceQuality=Math.max(0,serviceQuality-8);score=Math.max(0,score-300);speed*=.38;
      toast('TRAFFIC CONTACT','Keep a safe following distance · -300 points');
      audio.beep(140,.4);camera.position.x+=rand(-.5,.5);
    }
@@ -404,8 +408,12 @@ function updateTraffic(dt){
 function updateScenery(dz){for(const o of scenery){o.position.z+=dz;if(o.position.z>80)o.position.z-=ROUTE_REPEAT;}}
 function endRun(){
  state='end';audio.update(0,false);input.throttle=false;input.brake=false;$('gameHUD').classList.add('hidden');$('endScreen').classList.remove('hidden');
- $('finalScore').textContent=Math.floor(Math.max(0,score)).toString().padStart(5,'0');$('resultPassengers').textContent=passengers;$('resultStops').textContent=served+' / 12';$('resultCollisions').textContent=collisions;$('resultSummary').textContent='You travelled '+Math.floor(travel)+' metres, served '+served+' stations and missed '+missed+'.';
- $('resultRating').textContent=collisions===0&&missed===0?'ELITE DRIVER · FLAWLESS SHIFT':served>=9?'SOLID SERVICE · WELL DRIVEN':'SHIFT COMPLETE · KEEP PRACTISING';
+ const final=Math.floor(Math.max(0,score));
+ try{const saved=Number(localStorage.getItem('bussim.personalBest')||0);bestScore=Math.max(bestScore,saved);if(final>bestScore){bestScore=final;localStorage.setItem('bussim.personalBest',String(bestScore));}}catch(error){console.warn('Personal best could not be saved',error);}
+ $('finalScore').textContent=final.toString().padStart(5,'0');$('resultPassengers').textContent=totalBoarded;$('resultStops').textContent=served+' / 12';$('resultCollisions').textContent=collisions;
+ $('resultRevenue').textContent=String(fareCredits);$('resultQuality').textContent=Math.round(serviceQuality)+'%';$('resultBest').textContent=String(bestScore);
+ $('resultSummary').textContent='You travelled '+Math.floor(travel)+' metres, boarded '+totalBoarded+', alighted '+totalAlighted+', served '+served+' stations and missed '+missed+'.';
+ $('resultRating').textContent=serviceQuality>=95&&collisions===0&&missed===0?'MASTER DRIVER · FLAWLESS SERVICE':serviceQuality>=82?'GOOD SERVICE · KEEP IT SMOOTH':'SHIFT COMPLETE · ROOM TO IMPROVE';
 }
 function updateGame(dt){
  gameTime+=dt;const stop=getNextStop();const stopDist=stop?6-stop.position.z:9999;const leftLane=laneIndex()===0;

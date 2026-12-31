@@ -22,16 +22,23 @@
 - Tropical trees, palms, neighbourhood shophouses, bicycle racks, letterboxes, bins and street lighting.
 - Bus-stop tactile pavement and extra roadside passenger-area details.
 - Left-side bus-stop shelters, passenger figures and stop signs.
-- Singapore-inspired road layout, yellow kerb markings, dashed lane lines and pedestrian crossing.
+- A longer main-road layout with perpendicular estate-street junctions, left-side bus stops and Singapore-style road markings, inspired by the Tampines road hierarchy shown on local town maps.
 - Covered HDB linkways, paired streetlights and neighbourhood direction boards.
 - Three-lane traffic, local-style street furniture and a pedestrian bridge.
 - A detailed red-and-white city bus with destination display, passenger windows and a low-poly driver cockpit.
 - Switch between driver-seat first-person view and third-person chase view.
 - Choose left or right at marked junctions, with animated bus turns and route guidance.
 
+## Route layout
+
+- The route is arranged around a continuous main avenue with perpendicular local-street junctions, rather than a collection of unrelated road names.
+- Junction labels use Tampines-area road names, including Tampines Avenue 4, Tampines Street 41, Tampines Central 1 and Tampines Avenue 5.
+- The road, kerbs and surrounding ground extend across the full 12-stop route so the final stops remain on the street rather than beyond the road surface.
+- Layout inspiration: [Singapore Land Authority OneMap](https://www.onemap.gov.sg/) and the [Tampines Town Map](https://www.tampines.org.sg/Resources/Documents/OurTown/tampinesestatemap.pdf).
+
 ## Gameplay
 
-- Drive the extended route and serve all 12 bus stops, now spaced farther apart for a less rushed service.
+- Drive the extended route and serve all 12 bus stops, spaced approximately 285 metres apart in the game's displayed distance scale.
 - Toggle **AUTO STOP** in the main menu. When enabled, BUSSIM automatically brakes at each stop, pauses for a short boarding dwell, then continues the route.
 - Bus-stop shelters and passenger figures are placed beside the left kerb, outside the driving lanes.
 - Begin in the left lane, pull alongside each left-side bus stop and brake to a complete stop.

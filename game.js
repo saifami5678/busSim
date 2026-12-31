@@ -166,7 +166,7 @@ function makeVehicle(kind,direction,lane,z){
 }
 function createSignal(parent,x,z){
  const g=new THREE.Group();cyl(g,.075,.1,5.3,M.steel,0,2.65,0,8);cube(g,.55,1.65,.42,M.dark,0,4.45,0);
- const bulbs=[sphere(g,.145,M.red,0,4.98,.23),sphere(g,.145,M.amber,0,4.45,.23),sphere(g,.145,M.green,0,3.92,.23)];
+ const bulbs=[sphere(g,.145,signalMats.redOff,0,4.98,.23),sphere(g,.145,signalMats.amberOff,0,4.45,.23),sphere(g,.145,signalMats.greenOff,0,3.92,.23)];
  g.position.set(x,0,z);parent.add(g);return {group:g,bulbs};
 }
 function makeIntersection(z,index){
@@ -182,7 +182,7 @@ function makeIntersection(z,index){
 function Audio(){
  this.enabled=true;
  this.start=async()=>{try{if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();engineOsc=audioCtx.createOscillator();engineOsc.type='sawtooth';engineGain=audioCtx.createGain();const filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=190;engineOsc.connect(filter);filter.connect(engineGain);engineGain.connect(audioCtx.destination);engineGain.gain.value=0;engineOsc.start();}if(audioCtx.state==='suspended')await audioCtx.resume();}catch(e){console.warn('Audio unavailable',e);}};
- this.update=(v,active)=>{if(!engineOsc||!engineGain||!audioCtx)return;engineOsc.frequency.setTargetAtTime(42+v*2.0,audioCtx.currentTime,.08);engineGain.gain.setTargetAtTime(this.enabled&&active?.013+v*.00042:0,audioCtx.currentTime,.15);};
+ this.update=(v,active)=>{if(!engineOsc||!engineGain||!audioCtx)return;engineOsc.frequency.setTargetAtTime(42+v*2.0,audioCtx.currentTime,.08);engineGain.gain.setTargetAtTime(this.enabled&&active ? .013+v*.00042 : 0,audioCtx.currentTime,.15);};
  this.beep=(freq=700,dur=.14)=>{if(!this.enabled||!audioCtx)return;const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='sine';osc.frequency.value=freq;gain.gain.setValueAtTime(.07,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+dur);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+dur);};
  this.horn=()=>{if(!this.enabled||!audioCtx)return;for(const f of [310,390]){const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type='square';osc.frequency.value=f;gain.gain.setValueAtTime(.055,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+.42);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+.43);}};
 }

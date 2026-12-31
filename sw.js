@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bussim-rebuild-v13';
+const CACHE_NAME = 'bussim-rebuild-v14';
 const SHELL = ['./','./index.html','./styles.css','./game.js','./manifest.json','./icon.svg'];
 self.addEventListener('install',event=>{
   event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(SHELL)));

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="620" viewBox="0 0 1600 620">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#0b1c2b"/><stop offset="1" stop-color="#24546a"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#59636a"/><stop offset="1" stop-color="#202a31"/></linearGradient>
+ <linearGradient id="bus" x2="0" y2="1"><stop stop-color="#f6f4e9"/><stop offset=".55" stop-color="#f6f4e9"/><stop offset=".56" stop-color="#b52637"/><stop offset="1" stop-color="#8e1c2a"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="620" fill="url(#sky)"/>
+<circle cx="1290" cy="125" r="74" fill="#f1cf72" opacity=".9"/>
+<path d="M0 350 0 255 90 255 90 180 230 180 230 300 310 300 310 215 420 215 420 350 520 350 520 245 650 245 650 350Z" fill="#52727a" opacity=".9"/>
+<path d="M0 350 0 290 130 290 130 225 255 225 255 350 360 350 360 255 490 255 490 350Z" fill="#78929a"/>
+<g fill="#dce7e3" opacity=".7">
+<path d="M30 280h12v12H30zm28 0h12v12H58zm28 0h12v12H86zm28 0h12v12h-12zm28 0h12v12h-12zm28 0h12v12h-12zm28 0h12v12h-12z"/>
+<path d="M340 280h12v12h-12zm28 0h12v12h-12zm28 0h12v12h-12zm28 0h12v12h-12zm28 0h12v12h-12z"/>
+</g>
+<g fill="#213e4b"><rect x="1100" y="230" width="125" height="160"/><rect x="1245" y="180" width="150" height="210"/><rect x="1410" y="250" width="115" height="140"/></g>
+<g fill="#8db0b5" opacity=".85"><path d="M1120 250h20v25h-20zm40 0h20v25h-20zm40 0h20v25h-20zm-80 45h20v25h-20zm40 0h20v25h-20zm40 0h20v25h-20z"/><path d="M1270 205h25v30h-25zm45 0h25v30h-25zm45 0h25v30h-25zm-90 50h25v30h-25zm45 0h25v30h-25zm45 0h25v30h-25z"/></g>
+<path d="M0 365H1600V620H0Z" fill="#244638"/>
+<path d="M0 395 1600 395 1600 620 0 620Z" fill="url(#road)"/>
+<path d="M0 410H1600" stroke="#e6c65c" stroke-width="5" opacity=".9"/>
+<path d="M0 580H1600" stroke="#e6c65c" stroke-width="5" opacity=".9"/>
+<path d="M0 500H1600" stroke="#e9eee9" stroke-width="4" stroke-dasharray="48 32" opacity=".75"/>
+<path d="M0 430H1600" stroke="#e9eee9" stroke-width="3" stroke-dasharray="42 34" opacity=".45"/>
+<g transform="translate(830 370)">
+ <ellipse cx="5" cy="178" rx="255" ry="28" fill="#061018" opacity=".55"/>
+ <rect x="-230" y="30" width="460" height="142" rx="18" fill="url(#bus)" stroke="#e8e5d9" stroke-width="5"/>
+ <path d="M-190 46h370q28 0 28 25v38h-426V71q0-25 28-25Z" fill="#284b5b" stroke="#e4e8e3" stroke-width="5"/>
+ <g fill="#9cc4cb"><rect x="-165" y="56" width="72" height="45" rx="4"/><rect x="-78" y="56" width="72" height="45" rx="4"/><rect x="9" y="56" width="72" height="45" rx="4"/><rect x="96" y="56" width="72" height="45" rx="4"/></g>
+ <rect x="-210" y="119" width="420" height="7" fill="#f0c94c"/>
+ <rect x="-210" y="132" width="420" height="34" fill="#a82132"/>
+ <rect x="138" y="137" width="60" height="22" rx="4" fill="#15242c"/>
+ <text x="168" y="153" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#9ee9e7">SG-05</text>
+ <g fill="#11191f"><circle cx="-155" cy="170" r="30"/><circle cx="155" cy="170" r="30"/></g>
+ <g fill="#a8b4b5"><circle cx="-155" cy="170" r="13"/><circle cx="155" cy="170" r="13"/></g>
+ <path d="M-230 148h-12v-24h12m472 24h12v-24h-12" stroke="#f6d36a" stroke-width="6"/>
+</g>
+<g transform="translate(120 455)" opacity=".9"><rect width="190" height="10" fill="#e5e4d9"/><rect x="10" y="-70" width="170" height="8" fill="#6d9ba2"/><path d="M20 -62v62M170 -62v62" stroke="#243e48" stroke-width="8"/><rect x="78" y="-55" width="5" height="45" fill="#f3d46e"/><text x="95" y="-82" fill="#e9f2ed" font-family="Arial,sans-serif" font-size="15" text-anchor="middle" letter-spacing="3">BUS STOP</text></g>
+<g fill="#f2ce69" font-family="Arial,sans-serif">
+ <text x="95" y="92" font-size="20" font-weight="700" letter-spacing="7">SINGAPORE CITY BUS SIMULATOR</text>
+ <text x="90" y="205" font-size="78" font-weight="900" letter-spacing="-2" fill="#f5f7f1">BUS<tspan fill="#f2ce69">SIM</tspan></text>
+ <text x="95" y="248" font-size="22" fill="#c2d6d8" letter-spacing="4">TAKE THE WHEEL. OWN THE ROUTE.</text>
+ <text x="95" y="300" font-size="15" fill="#a9c5c9" letter-spacing="2">HDB ESTATES  /  CITY TRAFFIC  /  12 STOPS  /  3 MAPS</text>
+</g>
+<path d="M96 330h370" stroke="#f2ce69" stroke-width="4" filter="url(#glow)"/>
+<text x="1500" y="580" text-anchor="end" font-family="Arial,sans-serif" font-size="14" fill="#c4d5d2" letter-spacing="3">SERVICE SG-05</text>
+</svg>

@@ -46,7 +46,7 @@ The procedural environment also includes roadside trees, streetlights, pedestria
 
 ## Your service: SG-05
 
-The route is a fictional, Singapore-inspired neighbourhood loop. Its local-road names and urban details are inspired by Singapore streets, including Tampines Avenue and Tampines Street naming patterns. It is not a GPS-accurate recreation of a real bus service.
+The route is approximately 3.35 km long and is a fictional, Singapore-inspired neighbourhood loop. Its local-road names and urban details are inspired by Singapore streets, including Tampines Avenue and Tampines Street naming patterns. It is not a GPS-accurate recreation of a real bus service.
 
 Stops are positioned on the left roadside, outside the driving lanes. Pull into the far-left lane, slow down and hold your position to board passengers. Missing a station reduces your score. Traffic contacts and running a red light also affect your shift result.
 

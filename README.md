@@ -52,6 +52,7 @@
 | P | Pause / resume |
 | V | Switch driver POV / chase camera |
 | Q / E | Choose left / right at a junction |
+| Lane buttons / A-D | Gradual lane change (about 1 second) |
 | MENU button | Open pause menu |
 | On-screen buttons | Mobile steering and braking |
 

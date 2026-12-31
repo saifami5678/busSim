@@ -2,55 +2,78 @@
 
 ![BUSSIM — Singapore City Bus Simulator](assets/bussim-banner.svg)
 
-### THE CITY IS YOURS TO DRIVE
+### FIVE-PASS CITY UPGRADE · V2.0
 
-**Drive the bus. Read the road. Bring everyone home.**
+**Take the wheel. Read the road. Run a better service.**
 
 [![PLAY BUSSIM](https://img.shields.io/badge/▶_PLAY_BUSSIM-B52D3A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://saifami5678.github.io/busSim/)
 [![INSTALL APP](https://img.shields.io/badge/↓_INSTALL_APP-C18B2B?style=for-the-badge&logo=android&logoColor=white)](https://saifami5678.github.io/busSim/)
 [![SOURCE CODE](https://img.shields.io/badge/⌘_SOURCE_CODE-203746?style=for-the-badge&logo=github&logoColor=white)](https://github.com/saifami5678/busSim)
 
-<sub>3D browser game · Three.js · Singapore-inspired city · Desktop and mobile</sub>
+<sub>Three.js browser game · Singapore-inspired streets · Desktop and mobile · Installable PWA</sub>
 
 </div>
 
 ---
 
-## Welcome aboard
+## Welcome to Service SG-05
 
-BUSSIM is a 3D city-driving game built around a Singapore-inspired bus service. Take control of a red-and-white city bus, move through neighbourhood traffic, react to signals and serve passengers at roadside stations. The rebuilt game includes a continuous road, two-way traffic, animated scenery, driving feedback and a full route score.
+BUSSIM is a Singapore-inspired 3D bus-driving game built around a longer neighbourhood service, bus-stop discipline and busy two-way traffic. Drive a red-and-white city bus, negotiate junctions, keep a safe gap, pick up passengers and finish the route with a strong service rating.
 
-| <div align="center">🚌 **12**<br>STATIONS</div> | <div align="center">🚦 **4**<br>SIGNAL JUNCTIONS</div> | <div align="center">🚘 **6**<br>VEHICLE TYPES</div> | <div align="center">🗺️ **3**<br>DISTRICTS</div> |
+This release is a five-pass upgrade of the game systems—not just a menu reskin.
+
+| <div align="center">🛣️ **4.55 km**<br>ROUTE</div> | <div align="center">🚏 **12**<br>STATIONS</div> | <div align="center">🚘 **72**<br>TRAFFIC VEHICLES</div> | <div align="center">🧍 **72**<br>BUS CAPACITY</div> |
 |:---:|:---:|:---:|:---:|
 
-## Choose your district
+## Five upgrade passes
 
-- **HDB Estate:** HDB-style blocks, community facilities, neighbourhood shops, hawker-centre details and covered pedestrian links.
-- **Marina Edge:** a waterfront-themed route with palms, glass towers and promenade scenery.
-- **Downtown:** taller buildings, urban plazas and a denser city skyline.
+### 01 — Route and stations
+- The route now covers approximately **4.55 km**.
+- Consecutive stations are spaced **340 game metres** apart.
+- Bus bays are individually aligned with the stations.
+- Road markings, pavements, kerbs, street lighting and scenery extend across the longer service.
+- Four signalised junctions sit between station approaches.
 
-The procedural environment also includes roadside trees, streetlights, pedestrian bridges, bus shelters, signs, road markings, crossings and local-street intersections.
+### 02 — Traffic behaviour
+- **72 vehicles** populate the route in both directions.
+- Vehicle types include sedans, taxis, vans, SUVs, delivery trucks and city buses.
+- Each vehicle has an individual cruising speed.
+- Same-direction traffic maintains a following gap and reacts to traffic lights.
+- Vehicles can change lanes when a neighbouring lane is clear.
+- Brake lights illuminate when traffic slows.
 
-## Driving features
+### 03 — Bus, handling and camera
+- Progressive acceleration and braking for a heavier bus.
+- Maximum game speed of 70 km/h.
+- Detailed wheels, front grille, rear destination display and cockpit.
+- Front-wheel steering, suspension pitch, brake lights and front/rear indicators.
+- Headlight beams, driver-seat camera and a longer chase-camera view.
 
-- A detailed red-and-white city bus with destination board, headlights, mirrors, side windows, wheels and a driver cockpit.
-- Third-person chase camera and driver-seat camera.
-- Smooth lane changes across three lanes in the left-hand carriageway.
-- Acceleration, cruise speed and manual braking.
-- Optional automatic braking assistance when approaching a station in the correct lane.
-- Two-way traffic with sedans, taxis, vans, SUVs, delivery trucks and other buses.
-- Four signalised junctions. Watch the light and brake before the stop line.
-- Horn, synthesized engine sound and driving alerts.
-- Passenger boarding, stop rewards, score, combo and end-of-shift report.
-- Twelve named stations with approximately 260 metres between consecutive stations on the game's route scale.
+### 04 — Singapore street atmosphere
+- Three shift conditions: tropical sunshine, overcast weather and light rain.
+- Rain particles, weather-specific lighting, fog and a wetter-looking road surface.
+- HDB-style buildings, shops, trees, pedestrian bridges and street lighting.
+- Sidewalk details including benches, bins and bollards.
+- Three visual district themes: HDB Estate, Marina Edge and Downtown.
 
-## Your service: SG-05
+### 05 — Passenger service and progression
+- Bus capacity: **72 passengers**.
+- Passengers board and alight at stations.
+- Fare credits, stop-accuracy bonuses, score and combo progression.
+- Missed stops, red-light violations and collisions affect service quality.
+- Your personal-best score is saved locally on the device.
 
-The route is approximately 3.35 km long and is a fictional, Singapore-inspired neighbourhood loop. Its local-road names and urban details are inspired by Singapore streets, including Tampines Avenue and Tampines Street naming patterns. It is not a GPS-accurate recreation of a real bus service.
+## Choose a district
 
-Stops are positioned on the left roadside, outside the driving lanes. Pull into the far-left lane, slow down and hold your position to board passengers. Missing a station reduces your score. Traffic contacts and running a red light also affect your shift result.
+| District | Look and atmosphere |
+|---|---|
+| **HDB Estate** | Residential blocks, neighbourhood facilities and local streets |
+| **Marina Edge** | Waterfront palette, palms and taller glass buildings |
+| **Downtown** | Dense high-rise skyline and urban streets |
 
-## Controls
+These are three visual themes for the same core service route. They are not separate, GPS-accurate road networks.
+
+## Drive the bus
 
 | Keyboard | Action |
 |---|---|
@@ -61,49 +84,57 @@ Stops are positioned on the left roadside, outside the driving lanes. Pull into 
 | **V** | Switch chase / driver camera |
 | **P** or **Esc** | Pause or resume |
 
-On touchscreens, use the on-screen left/right steering, accelerator, brake and horn buttons. The **AUTO STOP** control toggles station-braking assistance. The **SOUND** control toggles the generated engine and alert sounds.
+On touchscreens, use the on-screen steering, accelerator, brake and horn controls. **AUTO STOP** toggles station-braking assistance. **SOUND** toggles generated engine and alert sounds.
 
-## Start playing
+## Run your shift
 
-1. Open **[BUSSIM — Play now](https://saifami5678.github.io/busSim/)**.
-2. Choose HDB Estate, Marina Edge or Downtown.
-3. Select **Start Your Shift**.
-4. Follow the next-station distance and traffic-signal alerts.
-5. Serve all twelve stations and complete the route.
+1. Open [BUSSIM — Play now](https://saifami5678.github.io/busSim/).
+2. Select HDB Estate, Marina Edge or Downtown.
+3. Start Service SG-05.
+4. Keep left as you approach a station and brake smoothly.
+5. Hold the bus at the station to let passengers board and alight.
+6. Watch the signals, give traffic room and finish all twelve stations.
+7. Review your score, fare credits, service quality and personal best.
 
-## Install as an app
+## Install BUSSIM
 
-BUSSIM is a Progressive Web App (PWA), so supported browsers can add it to a device's home screen or app launcher.
+BUSSIM is a Progressive Web App (PWA). Supported browsers can add it to a device's home screen or app launcher.
 
 1. Open the hosted game in a supported browser.
-2. Select **Install App** in the game menu when available.
-3. If the browser does not show an install prompt, open its menu and choose **Install app** or **Add to Home screen**.
+2. Select **Install App** in the game menu when the browser offers it.
+3. Otherwise, open the browser menu and choose **Install app** or **Add to Home screen**.
 
-The install action depends on browser support. BUSSIM is a web app, not an Android APK. The game loads the Three.js engine from a CDN, so an internet connection is required to start the 3D engine.
+The install action depends on browser support. BUSSIM is a web app, not an Android APK. The Three.js engine is loaded from a CDN, so an internet connection is required to load the 3D game.
 
-## Project structure
+## Project files
 
 | File | Purpose |
 |---|---|
-| `index.html` | Game interface, menus, HUD and PWA entry point |
-| `styles.css` | Responsive menus, driving HUD and mobile controls |
-| `game.js` | Three.js world, bus, traffic, stations, signals, audio and gameplay |
-| `manifest.json` | PWA name, icon and display settings |
-| `sw.js` | App-shell caching and automatic update checks |
+| `index.html` | Menus, HUD, controls, results and PWA entry point |
+| `styles.css` | Responsive interface and touch controls |
+| `game.js` | Three.js city, route, bus, AI traffic, weather and gameplay |
+| `manifest.json` | Install name, icon and display settings |
+| `sw.js` | App-shell cache and update checks |
 | `icon.svg` | BUSSIM app icon |
-| `assets/bussim-banner.svg` | Custom project banner artwork |
+| `assets/bussim-banner.svg` | Custom README artwork |
 
-**Technology:** HTML · CSS · JavaScript modules · Three.js
+**Stack:** HTML · CSS · JavaScript ES modules · Three.js
 
-## Updates and performance
+## Performance and compatibility
 
-The service worker checks the hosted app files and refreshes the game when a new version is published. Close and reopen an installed copy if it does not immediately show the latest release.
+- The renderer adjusts antialiasing and pixel ratio for smaller screens.
+- Shadows use a reduced map size on mobile devices.
+- The game is designed for a modern browser with WebGL support.
+- Older phones may need lower browser graphics settings or may experience reduced frame rates.
+- The 3D engine and web fonts are loaded from external CDNs; first load requires an internet connection.
 
-The game automatically adjusts antialiasing and rendering resolution for smaller devices. For smoother performance, use an up-to-date browser and close other demanding tabs. Shadows and 3D graphics can still be demanding on older phones and low-powered devices.
+The game is a stylised driving simulation. Its Tampines-inspired names and Singapore street details are for atmosphere; the route is not a live OneMap reconstruction, a real SBS Transit service or a GPS-accurate traffic simulation.
 
-## GitHub Pages
+## Updates
 
-The game is published from the repository root using GitHub Pages. To enable publishing, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
+The service worker cache has been advanced for this release. When a new version is published, close and reopen an installed copy or refresh the browser tab to load the latest files.
+
+GitHub Pages publishes from the repository root. To enable it, open **Settings → Pages**, choose **Deploy from a branch**, select **main** and **/(root)**, then save.
 
 ---
 
@@ -111,7 +142,7 @@ The game is published from the repository root using GitHub Pages. To enable pub
 
 **BUSSIM · SERVICE SG-05**
 
-*Singapore-inspired streets. One bus. A whole city to explore.*
+*One city. Twelve stations. A better shift every time.*
 
 [PLAY THE GAME](https://saifami5678.github.io/busSim/) · [VIEW THE REPOSITORY](https://github.com/saifami5678/busSim)
 

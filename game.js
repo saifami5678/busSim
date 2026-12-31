@@ -46,7 +46,7 @@ function makeInstancedDashes(xs){const count=xs.length*220,geo=new THREE.BoxGeom
 function makeRoad(){
  const groundTexCanvas=document.createElement('canvas');groundTexCanvas.width=256;groundTexCanvas.height=256;const gx=groundTexCanvas.getContext('2d');gx.fillStyle='#394247';gx.fillRect(0,0,256,256);for(let i=0;i<2400;i++){const shade=Math.floor(rand(45,90));gx.fillStyle='rgba('+shade+','+shade+','+shade+',0.22)';gx.fillRect(Math.random()*256,Math.random()*256,1,1);}const roadTex=new THREE.CanvasTexture(groundTexCanvas);roadTex.wrapS=roadTex.wrapT=THREE.RepeatWrapping;roadTex.repeat.set(3,90);roadTex.colorSpace=THREE.SRGBColorSpace;roadMaterial=new THREE.MeshStandardMaterial({map:roadTex,roughness:.96});
  groundMaterial=material(MAPS[selectedMap].ground,.98);plane(scene,260,4400,groundMaterial,0,-.34,-2120);
- plane(scene,29,.2,roadMaterial,0,0,-2075);
+ plane(scene,29,4150,roadMaterial,0,0,-2075);
  for(const side of [-1,1]){plane(scene,6.5,4200,M.concrete,side*17.5,0,-2050);cube(scene,.2,.16,4200,M.kerb,side*13.95,.06,-2050);cube(scene,.12,.035,4200,M.white,side*13.5,.025,-2050);}
  cube(scene,1.2,.08,4200,material(0x657a57),0,.05,-2050);
  cube(scene,.12,.035,4200,M.yellow,-.72,.025,-2050);cube(scene,.12,.035,4200,M.yellow,.72,.025,-2050);
@@ -101,7 +101,7 @@ function makeBridge(z){
  for(const x of [-15,15])cube(g,.7,7,.7,M.concrete,x,3.5,0);
  g.position.z=z;g.userData.baseZ=z;g.userData.recycle=ROUTE_REPEAT;return g;
 }
-function clearGroup(group){while(group.children.length){const c=group.children[group.children.length-1];group.remove(c);if(c.geometry)c.geometry.dispose();}}
+function clearGroup(group){for(const c of [...group.children]){c.traverse(o=>{if(o.geometry)o.geometry.dispose();});group.remove(c);}}
 function buildCity(theme){
  clearGroup(sceneryRoot);scenery=[];
  for(let i=0;i<24;i++){for(const side of [-1,1]){const z=-55-i*67;const b=makeBuilding(side,z,i+(side===1?2:0),theme);sceneryRoot.add(b);scenery.push(b);}}
@@ -130,7 +130,7 @@ function makeStop(index){
 }
 function makeBus(){
  const g=new THREE.Group();cube(g,2.75,2.6,9.9,M.busWhite,0,1.72,0);cube(g,2.78,.72,10.0,M.busRed,0,.73,0);cube(g,2.8,.15,10.02,M.busYellow,0,1.18,0);
- cube(g,2.5,1.05,.16,M.glass,0,2.65,-4.96);cube(g,2.38,.52,.16,M.glass,0,2.38,4.98);
+ const windshieldMat=new THREE.MeshStandardMaterial({color:0x91c3cc,roughness:.16,metalness:.04,transparent:true,opacity:.4,side:THREE.DoubleSide,depthWrite:false});cube(g,2.5,1.05,.16,windshieldMat,0,2.65,-4.96);cube(g,2.38,.52,.16,M.glass,0,2.38,4.98);
  for(const side of [-1,1]){
    for(const z of [-3.35,-1.45,.55,2.55,4.05]){cube(g,.09,.98,1.45,M.glass,side*1.39,2.45,z);cube(g,.1,.12,1.5,M.busYellow,side*1.43,1.83,z);}
    cube(g,.09,1.55,.12,M.steel,side*1.4,1.68,-.25);cube(g,.08,1.7,.1,M.dark,side*1.53,2.95,-3.9);

@@ -220,6 +220,7 @@ function resetRun(){
  for(const s of stops){s.position.z=s.userData.baseZ;s.visible=true;s.userData.served=false;s.userData.missed=false;s.userData.dwell=0;s.userData.people.visible=true;}
  for(const j of intersections){j.position.z=j.userData.baseZ;j.userData.passed=false;}
  for(const o of scenery){o.position.z=o.userData.baseZ;}
+ if(roadDashMesh)roadDashMesh.position.z=0;for(const item of scrollRoadGroups)item.group.position.z=0;if(roadMaterial.map)roadMaterial.map.offset.y=0;
  resetTraffic();
  updateToggles();$('cameraBtn').querySelector('b').textContent='CHASE';$('assistBtn').querySelector('b').textContent='ON';
 }
